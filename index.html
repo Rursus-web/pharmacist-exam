@@ -1,564 +1,595 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>薬剤師国家試験 合格ナビ</title>
+<title>薬剤師国家試験合格ナビ</title>
 <style>
-:root {
-  color-scheme: light;
-  --blue:#176eae;
-  --dark:#17324d;
-  --line:#dce5ed;
-  --bg:#f4f8fb;
-  --panel:#ffffff;
-  --card:#ffffff;
-  --answer:#edf5fb;
-  --answer-hover:#dceefa;
-  --muted:#607487;
-  --progress:#e5edf3;
-  --footer:#708090;
-  --shadow:0 5px 15px #176eae22;
+:root{
+  --bg:#f4f6fa;--panel:#fff;--text:#202938;--muted:#718096;
+  --primary:#2563eb;--border:#e2e8f0;--good:#16a34a;--bad:#dc2626;
 }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --blue:#4da3df;
-  --dark:#e7eff7;
-  --line:#34485b;
-  --bg:#101923;
-  --panel:#192633;
-  --card:#1d2d3b;
-  --answer:#263b4d;
-  --answer-hover:#314e64;
-  --muted:#a9bac9;
-  --progress:#34485b;
-  --footer:#9aabba;
-  --shadow:0 5px 15px #00000055;
+body.dark{
+  --bg:#111827;--panel:#1f2937;--text:#f3f4f6;--muted:#aab4c3;
+  --primary:#60a5fa;--border:#374151;--good:#4ade80;--bad:#f87171;
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  font-family:Arial,"Noto Sans JP",sans-serif;
-  color:var(--dark);
-  background:var(--bg);
-  line-height:1.7;
-  transition:background .2s,color .2s;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-header {
-  background:linear-gradient(120deg,#176eae,#16466f);
-  color:white;
-  padding:20px;
-  text-align:center;
+header{
+  background:var(--panel);border-bottom:1px solid var(--border);
+  padding:15px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:10;
 }
-.header-tools {
-  max-width:1050px;
-  margin:0 auto 12px;
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:10px;
-}
-#lastUpdated {
-  font-size:13px;
-  color:#e8f3fc;
-}
-#themeToggle {
-  padding:7px 12px;
-  border:1px solid #ffffff88;
-  background:#ffffff1c;
-  color:white;
-  border-radius:8px;
-  font-size:14px;
-}
-header h1 { margin:0 0 8px; }
-header p { margin:0; }
-main {
-  max-width:1050px;
-  margin:25px auto;
-  padding:0 16px;
-}
-section {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:20px;
-  margin-bottom:20px;
-}
-h2 { margin-top:0; }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:12px;
-}
-.card {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:16px;
-  text-align:left;
-}
-.subject-card {
-  width:100%;
-  font:inherit;
-  color:inherit;
+.logo{font-size:20px;font-weight:800;color:var(--primary)}
+.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{
+  border:0;border-radius:9px;padding:10px 15px;
+  background:var(--primary);color:white;font-weight:700;
   cursor:pointer;
-  transition:.2s;
 }
-.subject-card:hover {
-  border-color:var(--blue);
-  transform:translateY(-2px);
-  box-shadow:var(--shadow);
+button.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.container{max-width:1100px;margin:25px auto;padding:0 16px}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:22px;margin-bottom:18px;
 }
-button,select {
-  padding:10px 14px;
-  border-radius:8px;
-  border:1px solid var(--line);
-  font-size:15px;
+h1{font-size:27px;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 16px}
+h3{font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.subject{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:18px;text-align:left;color:var(--text);
 }
-button {
-  cursor:pointer;
-  background:var(--blue);
-  color:white;
-  border:0;
+.subject:hover{border-color:var(--primary)}
+.subject strong{display:block;font-size:16px;margin-bottom:8px}
+.subject span{color:var(--muted);font-size:13px}
+.stat{
+  background:var(--bg);border-radius:12px;padding:17px;
 }
-button:disabled {
-  opacity:.45;
-  cursor:not-allowed;
+.stat strong{display:block;font-size:27px;color:var(--primary)}
+.stat span{font-size:13px;color:var(--muted)}
+.progress{height:9px;background:var(--border);border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--primary);width:0}
+.option{
+  display:block;width:100%;text-align:left;margin:10px 0;
+  background:var(--bg);color:var(--text);
+  border:1px solid var(--border);padding:14px;border-radius:10px;
 }
-select {
-  background:var(--panel);
-  color:var(--dark);
+.option.selected{border:2px solid var(--primary)}
+.option.correct{border:2px solid var(--good)}
+.option.wrong{border:2px solid var(--bad)}
+.answer-box{padding:15px;border-radius:10px;margin-top:15px;background:var(--bg)}
+.hidden{display:none!important}
+input{
+  display:block;width:100%;padding:12px;margin:8px 0 14px;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--bg);color:var(--text);
 }
-.answer {
-  display:block;
-  width:100%;
-  margin:9px 0;
-  text-align:left;
-  background:var(--answer);
-  color:var(--dark);
-  border:1px solid var(--line);
-}
-.answer:hover { background:var(--answer-hover); }
-.answer.correct {
-  background:#d9f3df;
-  color:#173b23;
-  border-color:#58a76b;
-}
-.answer.incorrect {
-  background:#ffe3e3;
-  color:#641f1f;
-  border-color:#d66;
-}
-.small { font-size:13px; color:var(--muted); }
-.hidden { display:none; }
-.progress {
-  background:var(--progress);
-  height:9px;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
-}
-#bar {
-  height:100%;
-  background:#2695d2;
-  width:0;
-}
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--footer);
-}
-@media (max-width:600px) {
-  header { padding:16px 12px; }
-  .header-tools { justify-content:center; }
-  #lastUpdated { width:100%; text-align:center; }
-  main { margin:16px auto; padding:0 10px; }
-  section { padding:16px; }
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button{flex:1;min-width:100px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+#updated{font-size:12px;color:var(--muted)}
+@media(max-width:600px){
+  header{padding:12px}
+  .logo{font-size:17px}
+  .container{margin:16px auto}
+  .panel{padding:16px}
+  h1{font-size:23px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-tools">
-    <span id="lastUpdated">最終更新：2026年12月1日 18:08</span>
-    <button id="themeToggle" type="button" aria-pressed="false" onclick="toggleTheme()">🌙 ダークモード</button>
+  <div class="logo">薬剤師国家試験 合格ナビ</div>
+  <div class="header-right">
+    <span id="accountLabel" class="muted">ゲスト利用中</span>
+    <button class="secondary" onclick="toggleDark()">🌙</button>
+    <button class="secondary" onclick="showAuth()">ログイン・登録</button>
+    <span id="updated">最終更新：2026年12月1日 18:38</span>
   </div>
-  <h1>薬剤師国家試験 合格ナビ</h1>
-  <p>科目別学習・問題演習・苦手問題の復習</p>
 </header>
 
-<main>
+<main class="container">
 
-<section>
-  <h2>科目別に学習する</h2>
-  <p>学習したい科目を選んでください。</p>
-  <div id="subjectCards" class="grid"></div>
-</section>
+  <section id="home">
+    <div class="panel">
+      <h1>薬剤師国家試験合格ナビ</h1>
+      <p class="muted">毎日の学習を積み重ねて、合格を目指しましょう。</p>
+      <div class="grid">
+        <div class="stat">
+          <strong id="totalCount">0</strong>
+          <span>解答した問題数</span>
+        </div>
+        <div class="stat">
+          <strong id="accuracy">0%</strong>
+          <span>正答率</span>
+        </div>
+        <div class="stat">
+          <strong id="wrongCount">0</strong>
+          <span>復習が必要な問題</span>
+        </div>
+      </div>
+    </div>
 
-<section id="practice">
-  <h2>問題演習</h2>
+    <div class="panel">
+      <h2>学習メニュー</h2>
+      <nav>
+        <button onclick="showPage('home')">ホーム</button>
+        <button onclick="showPage('subjects')">科目別学習</button>
+        <button onclick="showWrong()">間違えた問題</button>
+        <button onclick="showStats()">学習成績</button>
+      </nav>
+      <h3>学習進捗</h3>
+      <div class="progress"><div id="overallProgress"></div></div>
+      <p class="muted" id="progressText">学習を始めましょう。</p>
+    </div>
 
-  <p>
-    <label for="subject">科目：</label>
-    <select id="subject">
-      <option value="all">全科目</option>
-    </select>
-  </p>
+    <div class="panel">
+      <h2>今日のおすすめ</h2>
+      <p>苦手な科目を中心に、毎日少しずつ学習しましょう。</p>
+      <button onclick="startRandom()">ランダム問題に挑戦</button>
+    </div>
+  </section>
 
-  <p>
-    <label for="mode">出題方法：</label>
-    <select id="mode">
-      <option value="normal">通常演習（ランダム）</option>
-      <option value="random">ランダム演習</option>
-      <option value="wrong">間違えた問題</option>
-    </select>
-  </p>
+  <section id="subjects" class="hidden">
+    <div class="panel">
+      <h2>科目を選択</h2>
+      <div class="grid" id="subjectList"></div>
+    </div>
+  </section>
 
-  <button onclick="start()">演習を開始する</button>
-</section>
+  <section id="study" class="hidden">
+    <div class="panel">
+      <p class="muted" id="questionInfo"></p>
+      <h2 id="questionText"></h2>
+      <div id="options"></div>
+      <div id="explanation" class="answer-box hidden"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button id="answerButton" onclick="checkAnswer()">回答する</button>
+        <button id="nextButton" class="secondary hidden" onclick="nextQuestion()">次の問題</button>
+        <button class="secondary" onclick="toggleFavorite()">☆ お気に入り</button>
+      </div>
+    </div>
+  </section>
 
-<section id="quiz">
-  <p id="position">0問</p>
-  <div class="progress"><div id="bar"></div></div>
+  <section id="wrong" class="hidden">
+    <div class="panel">
+      <h2>間違えた問題</h2>
+      <div id="wrongList"></div>
+      <button class="secondary" onclick="showPage('home')">ホームへ戻る</button>
+    </div>
+  </section>
 
-  <h2 id="question">演習を開始してください。</h2>
-  <div id="answers"></div>
+  <section id="stats" class="hidden">
+    <div class="panel">
+      <h2>学習成績</h2>
+      <div id="statsContent"></div>
+    </div>
+  </section>
 
-  <div id="feedback" class="hidden">
-    <h3 id="result"></h3>
-    <p id="explanation"></p>
-  </div>
-
-  <button id="next" onclick="nextQuestion()" disabled>
-    次の問題へ
-  </button>
-</section>
-
-<section>
-  <h2>学習状況</h2>
-  <p>回答数：<strong id="total">0</strong></p>
-  <p>正解数：<strong id="correct">0</strong></p>
-  <p>正答率：<strong id="rate">0%</strong></p>
-  <button onclick="resetStats()">学習記録をリセット</button>
-</section>
-
-<section>
-  <h2>テストスペース</h2>
-  <p class="small">テストスペース</p>
-</section>
+  <section id="auth" class="hidden">
+    <div class="panel">
+      <h2>会員登録・ログイン</h2>
+      <p class="muted">会員登録すると学習データをクラウドに保存できます。</p>
+      <label>メールアドレス</label>
+      <input id="email" type="email" placeholder="メールアドレス">
+      <label>パスワード</label>
+      <input id="password" type="password" placeholder="パスワード（6文字以上）">
+      <button onclick="signUp()">新規会員登録</button>
+      <button class="secondary" onclick="signIn()">ログイン</button>
+      <button class="secondary" onclick="signOut()">ログアウト</button>
+      <p id="authMessage" class="muted"></p>
+      <button class="secondary" onclick="showPage('home')">戻る</button>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  薬剤師国家試験 合格ナビ
+  薬剤師国家試験 合格ナビ<br>
+  学習用オリジナル問題を掲載しています。
 </footer>
 
-<script>
-const $=id=>document.getElementById(id);
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-// サイト内容を実際に更新したとき、この日時を手動で変更してください。
-const LAST_UPDATED = "2026年12月1日 18:08";
-$("lastUpdated").textContent = "最終更新：" + LAST_UPDATED;
+/* ===================================
+   Supabase設定
+   会員機能を利用する際に設定します
+=================================== */
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
 
-// ダークモード設定。初回は端末の表示設定を参考にし、以後は選択を保存します。
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  const dark = theme === "dark";
-  const button = $("themeToggle");
-  button.textContent = dark ? "☀️ ライトモード" : "🌙 ダークモード";
-  button.setAttribute("aria-pressed", String(dark));
-}
-function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme") || "light";
-  const next = current === "dark" ? "light" : "dark";
-  localStorage.setItem("goukakuTheme", next);
-  applyTheme(next);
-}
-const savedTheme = localStorage.getItem("goukakuTheme");
-const initialTheme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-applyTheme(initialTheme);
+const cloudEnabled =
+  SUPABASE_URL !== "YOUR_SUPABASE_URL" &&
+  SUPABASE_KEY !== "YOUR_SUPABASE_ANON_KEY";
+
+const supabase = cloudEnabled
+  ? createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+/* ===================================
+   問題データ
+   ここに問題を追加していきます
+=================================== */
+const bank = [
+ {id:1,subject:"物理",q:"一次反応の半減期について正しいのはどれか。",a:["初濃度に比例する","初濃度に依存しない","初濃度の2乗に比例する","必ず時間とともに増加する"],c:1,e:"一次反応の半減期は0.693/kで表され、初濃度に依存しない。"},
+ {id:2,subject:"化学",q:"ベンゼンの構造として正しいのはどれか。",a:["平面六角形構造","正四面体構造","直鎖構造","イオン結晶構造"],c:0,e:"ベンゼンは6個の炭素原子が平面六角形を形成する芳香族化合物である。"},
+ {id:3,subject:"生物",q:"ATP産生に重要な細胞小器官はどれか。",a:["リソソーム","ゴルジ体","ミトコンドリア","中心体"],c:2,e:"ミトコンドリアは酸化的リン酸化によりATPを産生する。"},
+ {id:4,subject:"衛生",q:"ビタミンC欠乏で起こる疾患はどれか。",a:["脚気","くる病","夜盲症","壊血病"],c:3,e:"ビタミンC欠乏ではコラーゲン合成が障害され、壊血病を生じる。"},
+ {id:5,subject:"薬理",q:"アトロピンが遮断する受容体はどれか。",a:["ムスカリン受容体","β1受容体","ドパミン受容体","H2受容体"],c:0,e:"アトロピンはムスカリン受容体を遮断する抗コリン薬である。"},
+ {id:6,subject:"薬剤",q:"バイオアベイラビリティとは何を示すか。",a:["薬物の分子量","全身循環に到達する未変化体の割合","薬物の色","尿の比重"],c:1,e:"投与された薬物のうち未変化体として全身循環に到達する割合を示す。"},
+ {id:7,subject:"病態・薬物治療",q:"鉄欠乏性貧血で一般的にみられるのはどれか。",a:["大球性貧血","血清鉄高値","小球性低色素性貧血","血清フェリチン高値"],c:2,e:"鉄欠乏性貧血では小球性低色素性貧血となる。"},
+ {id:8,subject:"法規・制度・倫理",q:"処方箋に疑わしい点がある場合の薬剤師の対応はどれか。",a:["そのまま調剤する","患者に判断を任せる","確認せず廃棄する","処方医等に確認する"],c:3,e:"処方箋に疑義がある場合は、処方医等に確認した後でなければ調剤できない。"},
+ {id:9,subject:"実務",q:"服薬指導で重要なことはどれか。",a:["患者の理解度を確認する","説明を省略する","副作用を説明しない","質問を受け付けない"],c:0,e:"患者が薬の使い方や注意事項を理解できるように説明し、理解度を確認する。"}
+];
 
 const subjects = [
  "物理","化学","生物","衛生","薬理",
  "薬剤","病態・薬物治療","法規・制度・倫理","実務"
 ];
 
-// 問題データ
+const STORAGE_KEY = "goukaku_navi_v1";
 
-const bank = [
-  // ===== 物理（1〜10）=====
-  {id:1,subject:"物理",q:"一次反応に従う薬物の半減期について正しいのはどれか。",a:["初濃度に比例する","初濃度に依存しない","時間とともに増加する","薬物量に反比例する"],c:1,e:"一次反応では半減期は ln2/k で表され、初濃度に依存しない。"},
-  {id:2,subject:"物理",q:"pHの定義として正しいのはどれか。",a:["水素イオン活量の負の常用対数","水酸化物イオン濃度の常用対数","水素イオン濃度の逆数","酸解離定数の負の対数"],c:0,e:"pHは水素イオン活量の負の常用対数として定義される。"},
-  {id:3,subject:"物理",q:"Beer-Lambertの法則において、吸光度に比例するものはどれか。",a:["光路長の逆数","溶液の温度","吸光物質の濃度","溶媒の体積"],c:2,e:"吸光度Aはモル吸光係数、光路長、濃度の積で表される。"},
-  {id:4,subject:"物理",q:"放射性核種の半減期について正しいのはどれか。",a:["温度で大きく変化する","圧力に比例する","化学反応で短縮できる","核種ごとに固有の値をもつ"],c:3,e:"放射性壊変は原子核の性質によるため、通常の温度や圧力の影響をほとんど受けない。"},
-  {id:5,subject:"物理",q:"理想気体の状態方程式はどれか。",a:["PV=nRT","P=nVRT","PT=nRV","PV=RT/n"],c:0,e:"理想気体はPV=nRTで表される。"},
-  {id:6,subject:"物理",q:"緩衝液の緩衝作用が最も大きくなる条件はどれか。",a:["pHが0である","酸と共役塩基の濃度が等しい","強酸のみを含む","溶液が純水である"],c:1,e:"弱酸とその共役塩基の濃度が等しいとき、pHはpKaに等しく緩衝能が大きい。"},
-  {id:7,subject:"物理",q:"電気泳動で荷電粒子の移動方向を決める主な要因はどれか。",a:["粒子の色","溶液の透明度","粒子の電荷","容器の形状"],c:2,e:"電場中では粒子の電荷に応じて陽極または陰極へ移動する。"},
-  {id:8,subject:"物理",q:"液体の粘度が高くなると、一般にどうなるか。",a:["流動抵抗が小さくなる","密度が必ずゼロになる","表面張力が消失する","流動しにくくなる"],c:3,e:"粘度は流体の流れにくさを示す指標である。"},
-  {id:9,subject:"物理",q:"酸化還元反応において、酸化とは何か。",a:["電子を失うこと","電子を受け取ること","陽子を必ず失うこと","中性子を受け取ること"],c:0,e:"酸化は電子を失う反応、還元は電子を受け取る反応である。"},
-  {id:10,subject:"物理",q:"クロマトグラフィーにおける保持時間とはどれか。",a:["試料を調製する時間","試料注入から成分が検出されるまでの時間","カラムを洗浄する時間","検出器を加熱する時間"],c:1,e:"保持時間は試料注入から各成分のピークが検出されるまでの時間である。"},
+let data = loadLocal();
+let currentUser = null;
+let currentQuestion = null;
+let selected = null;
+let answered = false;
+let queue = [];
+let queueIndex = 0;
 
-  // ===== 化学（11〜20）=====
-  {id:11,subject:"化学",q:"ベンゼン環の結合の特徴として正しいのはどれか。",a:["単結合のみで構成される","二重結合が固定されている","π電子が環全体に非局在化している","炭素原子間にイオン結合がある"],c:2,e:"ベンゼンはπ電子が環全体に非局在化した芳香族化合物である。"},
-  {id:12,subject:"化学",q:"カルボン酸に含まれる官能基はどれか。",a:["ヒドロキシ基のみ","アミノ基","アルデヒド基","カルボキシ基"],c:3,e:"カルボン酸は−COOHで表されるカルボキシ基をもつ。"},
-  {id:13,subject:"化学",q:"アミノ酸が両性電解質として振る舞う理由はどれか。",a:["アミノ基とカルボキシ基をもつため","芳香環をもつため","硫黄原子を必ず含むため","炭素原子がないため"],c:0,e:"アミノ酸は塩基性のアミノ基と酸性のカルボキシ基をもつ。"},
-  {id:14,subject:"化学",q:"ペプチド結合を形成する反応として正しいのはどれか。",a:["酸化反応","脱水縮合反応","還元反応","ハロゲン化反応"],c:1,e:"アミノ酸のカルボキシ基とアミノ基が脱水縮合してペプチド結合を形成する。"},
-  {id:15,subject:"化学",q:"グルコースの分類として正しいのはどれか。",a:["五炭糖","ケト六炭糖","アルド六炭糖","二糖"],c:2,e:"グルコースはアルデヒド基をもつ六炭糖である。"},
-  {id:16,subject:"化学",q:"エステルの加水分解によって一般に生じるものはどれか。",a:["アミンとアルケン","アルコールとアルデヒド","ケトンとアミド","カルボン酸とアルコール"],c:3,e:"エステルは加水分解によりカルボン酸とアルコールを生じる。"},
-  {id:17,subject:"化学",q:"不斉炭素原子の条件として正しいのはどれか。",a:["4種類の異なる置換基が結合している","二重結合を必ずもつ","酸素原子とだけ結合する","必ず環構造に含まれる"],c:0,e:"不斉炭素は通常、4種類の異なる原子または原子団と結合した炭素である。"},
-  {id:18,subject:"化学",q:"アルケンに特徴的な構造はどれか。",a:["炭素間三重結合","炭素間二重結合","カルボキシ基","ペプチド結合"],c:1,e:"アルケンは炭素間に二重結合をもつ不飽和炭化水素である。"},
-  {id:19,subject:"化学",q:"求核剤の特徴として正しいのはどれか。",a:["電子対を受け取る","必ず正電荷をもつ","電子対を供与する","必ず金属元素である"],c:2,e:"求核剤は電子豊富で、電子対を供与して反応する化学種である。"},
-  {id:20,subject:"化学",q:"酸化数が増加する変化はどれか。",a:["還元","中和","沈殿","酸化"],c:3,e:"酸化では一般に酸化数が増加し、還元では減少する。"},
+function emptyData(){
+ return {answered:{},wrong:[],favorites:[],history:[]};
+}
 
-  // ===== 生物（21〜30）=====
-  {id:21,subject:"生物",q:"DNAを構成する糖はどれか。",a:["デオキシリボース","リボース","グルコース","フルクトース"],c:0,e:"DNAの糖はデオキシリボースであり、RNAではリボースである。"},
-  {id:22,subject:"生物",q:"真核細胞でATP産生に重要な細胞小器官はどれか。",a:["リソソーム","ミトコンドリア","ゴルジ体","中心体"],c:1,e:"ミトコンドリアは酸化的リン酸化によるATP産生の主要な場である。"},
-  {id:23,subject:"生物",q:"タンパク質合成が行われる細胞小器官はどれか。",a:["核小体のみ","リソソーム","リボソーム","ペルオキシソーム"],c:2,e:"リボソームはmRNAの情報をもとにタンパク質を合成する。"},
-  {id:24,subject:"生物",q:"DNA複製の基本的な様式はどれか。",a:["保存的複製","分散的複製のみ","ランダム複製","半保存的複製"],c:3,e:"DNA複製では親鎖1本と新生鎖1本からなるDNA分子が生じる。"},
-  {id:25,subject:"生物",q:"細胞膜の主な構成成分はどれか。",a:["リン脂質二重層","セルロース単層","核酸二重層","グリコーゲン層"],c:0,e:"細胞膜はリン脂質二重層を基本構造とし、タンパク質などを含む。"},
-  {id:26,subject:"生物",q:"抗体を産生する細胞はどれか。",a:["好中球","形質細胞","赤血球","血小板"],c:1,e:"B細胞が分化した形質細胞は抗体を分泌する。"},
-  {id:27,subject:"生物",q:"自然免疫に関与する細胞はどれか。",a:["形質細胞のみ","記憶B細胞のみ","NK細胞","赤血球"],c:2,e:"NK細胞は自然免疫に関与し、ウイルス感染細胞や腫瘍細胞を攻撃する。"},
-  {id:28,subject:"生物",q:"酵素の働きとして正しいのはどれか。",a:["反応の平衡定数を変える","反応後に必ず消費される","活性化エネルギーを増加させる","活性化エネルギーを低下させる"],c:3,e:"酵素は活性化エネルギーを低下させ、反応速度を高める。"},
-  {id:29,subject:"生物",q:"細胞周期でDNA合成が行われる時期はどれか。",a:["S期","G1期","G2期","M期"],c:0,e:"S期はDNA合成期であり、染色体DNAが複製される。"},
-  {id:30,subject:"生物",q:"アポトーシスの説明として正しいのはどれか。",a:["細胞の無秩序な破裂のみ","制御された細胞死","細胞分裂の促進","細胞外液の増加"],c:1,e:"アポトーシスは遺伝子やシグナルにより制御される細胞死である。"},
+function loadLocal(){
+ try{
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || emptyData();
+ }catch(e){return emptyData();}
+}
 
-  // ===== 衛生（31〜42）=====
-  {id:31,subject:"衛生",q:"疫学における罹患率が示すものはどれか。",a:["ある時点の患者割合","死亡者の割合","一定期間に新たに発生した患者の頻度","治療後の生存期間"],c:2,e:"罹患率は一定期間に新たに発生した疾病の頻度を示す。"},
-  {id:32,subject:"衛生",q:"感染症の基本的な感染経路のうち、空気感染に該当するものはどれか。",a:["食品を介する感染","血液を介する感染","蚊を介する感染","飛沫核を吸入する感染"],c:3,e:"空気感染は飛沫核などの微小粒子を吸入することで成立する。"},
-  {id:33,subject:"衛生",q:"食中毒の原因となる細菌のうち、芽胞を形成するものはどれか。",a:["ウェルシュ菌","腸炎ビブリオ","サルモネラ属菌","腸管出血性大腸菌"],c:0,e:"ウェルシュ菌は芽胞を形成し、大量調理食品などで食中毒を起こすことがある。"},
-  {id:34,subject:"衛生",q:"一酸化炭素中毒で主に障害される酸素運搬機能はどれか。",a:["血小板凝集","ヘモグロビンによる酸素運搬","血液凝固","アルブミン合成"],c:1,e:"一酸化炭素はヘモグロビンと強く結合し、酸素運搬を妨げる。"},
-  {id:35,subject:"衛生",q:"紫外線のうち、皮膚の日焼けやDNA損傷に関係するものはどれか。",a:["赤外線","可視光線","UVB","電波"],c:2,e:"UVBは皮膚に作用し、日焼けやDNA損傷の原因となる。"},
-  {id:36,subject:"衛生",q:"水道水の消毒に広く用いられるものはどれか。",a:["エタノール","過酸化水素のみ","酢酸","塩素"],c:3,e:"水道水では塩素消毒が広く用いられ、残留塩素による消毒効果も確保される。"},
-  {id:37,subject:"衛生",q:"ビタミンCの欠乏で生じる疾患はどれか。",a:["壊血病","くる病","脚気","夜盲症"],c:0,e:"ビタミンC欠乏ではコラーゲン合成が障害され、壊血病を生じる。"},
-  {id:38,subject:"衛生",q:"ビタミンB1の欠乏で生じる疾患はどれか。",a:["ペラグラ","脚気","くる病","悪性貧血"],c:1,e:"ビタミンB1欠乏は脚気やウェルニッケ脳症の原因となる。"},
-  {id:39,subject:"衛生",q:"LDLコレステロールの増加と関連が深い疾患はどれか。",a:["骨粗しょう症","白内障","動脈硬化性疾患","鉄欠乏性貧血"],c:2,e:"LDLは動脈硬化の進展に関与し、心血管疾患リスクと関連する。"},
-  {id:40,subject:"衛生",q:"食品の酸化を抑制する目的で使用されるものはどれか。",a:["発色剤のみ","膨張剤","甘味料のみ","酸化防止剤"],c:3,e:"酸化防止剤は食品中の脂質や成分の酸化を抑える目的で使用される。"},
-  {id:41,subject:"衛生",q:"受動喫煙による健康影響として正しいのはどれか。",a:["肺がんなどのリスク上昇","感染症を完全に予防する","血圧を必ず低下させる","動脈硬化を抑制する"],c:0,e:"受動喫煙は肺がんや虚血性心疾患などのリスク上昇と関連する。"},
-  {id:42,subject:"衛生",q:"有機リン系農薬の中毒で過剰となる神経伝達物質はどれか。",a:["ドパミンのみ","アセチルコリン","セロトニンのみ","ヒスタミンのみ"],c:1,e:"有機リンはアセチルコリンエステラーゼを阻害し、アセチルコリンが蓄積する。"},
+function saveLocal(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+ updateDashboard();
+}
 
-  // ===== 薬理（43〜57）=====
-  {id:43,subject:"薬理",q:"アムロジピンの主な作用機序はどれか。",a:["β受容体遮断","ACE阻害","L型カルシウムチャネル遮断","AT1受容体遮断"],c:2,e:"アムロジピンはジヒドロピリジン系Ca拮抗薬で、血管平滑筋を弛緩させる。"},
-  {id:44,subject:"薬理",q:"ロサルタンの作用機序はどれか。",a:["アルドステロン受容体刺激","ACE活性化","β1受容体遮断","アンジオテンシンII AT1受容体遮断"],c:3,e:"ロサルタンはARBであり、AT1受容体を遮断して降圧作用を示す。"},
-  {id:45,subject:"薬理",q:"エナラプリルの主な作用機序はどれか。",a:["アンジオテンシン変換酵素阻害","カルシウムチャネル遮断","β2受容体刺激","ナトリウムチャネル開口"],c:0,e:"エナラプリルはACE阻害薬で、アンジオテンシンII産生を抑制する。"},
-  {id:46,subject:"薬理",q:"フロセミドが主に作用する部位はどれか。",a:["近位尿細管","ヘンレ係蹄太い上行脚","集合管","遠位尿細管初期部"],c:1,e:"フロセミドはヘンレ係蹄太い上行脚のNa-K-2Cl共輸送体を阻害する。"},
-  {id:47,subject:"薬理",q:"ワルファリンの作用機序はどれか。",a:["トロンビン直接阻害","血小板COX阻害","ビタミンKエポキシド還元酵素阻害","プラスミン活性化"],c:2,e:"ワルファリンはビタミンK依存性凝固因子の産生を抑制する。"},
-  {id:48,subject:"薬理",q:"アスピリンの抗血小板作用に関係する標的はどれか。",a:["HMG-CoA還元酵素","ACE","Na-K-ATPase","シクロオキシゲナーゼ"],c:3,e:"アスピリンは血小板COX-1を不可逆的に阻害し、トロンボキサンA2産生を抑える。"},
-  {id:49,subject:"薬理",q:"モルヒネの主な鎮痛作用に関係する受容体はどれか。",a:["μオピオイド受容体","H1受容体","D2受容体","NMDA受容体のみ"],c:0,e:"モルヒネはμオピオイド受容体を活性化して強い鎮痛作用を示す。"},
-  {id:50,subject:"薬理",q:"ロラタジンの主な作用はどれか。",a:["ムスカリン受容体遮断","ヒスタミンH1受容体遮断","β受容体刺激","セロトニン再取り込み阻害"],c:1,e:"ロラタジンは第二世代抗ヒスタミン薬で、H1受容体を遮断する。"},
-  {id:51,subject:"薬理",q:"サルブタモールの主な作用はどれか。",a:["β1受容体遮断","α1受容体遮断","β2受容体刺激","ムスカリン受容体刺激"],c:2,e:"サルブタモールは選択的β2刺激薬で、気管支平滑筋を弛緩させる。"},
-  {id:52,subject:"薬理",q:"アトロピンの作用として正しいのはどれか。",a:["ニコチン受容体刺激","β受容体遮断","H2受容体遮断","ムスカリン受容体遮断"],c:3,e:"アトロピンは抗コリン薬で、ムスカリン受容体を競合的に遮断する。"},
-  {id:53,subject:"薬理",q:"メトホルミンの主な血糖降下作用はどれか。",a:["肝臓での糖新生抑制","インスリン分泌の直接促進","腸管での糖吸収促進","グルカゴン分泌促進"],c:0,e:"メトホルミンは主に肝糖新生を抑制し、インスリン抵抗性を改善する。"},
-  {id:54,subject:"薬理",q:"インスリン製剤の主な作用はどれか。",a:["血糖値を上昇させる","末梢組織への糖取り込みを促進する","糖新生を促進する","グリコーゲン分解を促進する"],c:1,e:"インスリンは筋肉や脂肪組織への糖取り込みを促進し、血糖値を低下させる。"},
-  {id:55,subject:"薬理",q:"オメプラゾールの作用機序はどれか。",a:["H1受容体遮断","胃粘膜保護のみ","胃壁細胞のH+/K+-ATPase阻害","ガストリン受容体刺激"],c:2,e:"オメプラゾールはプロトンポンプ阻害薬で、胃酸分泌を強く抑制する。"},
-  {id:56,subject:"薬理",q:"レボドパがパーキンソン病に用いられる理由はどれか。",a:["末梢でドパミン受容体を遮断する","アセチルコリンを分解する","セロトニンを遮断する","脳内でドパミンに変換される"],c:3,e:"レボドパは血液脳関門を通過し、脳内でドパミンに変換される。"},
-  {id:57,subject:"薬理",q:"スタチン系薬の主な作用機序はどれか。",a:["HMG-CoA還元酵素阻害","リパーゼ活性化","胆汁酸合成促進","小腸コレステロール吸収促進"],c:0,e:"スタチンはHMG-CoA還元酵素を阻害し、肝臓でのコレステロール合成を抑制する。"},
+async function saveData(){
+ saveLocal();
+ if(currentUser && cloudEnabled){
+  const {error} = await supabase
+   .from("study_data")
+   .upsert({
+    user_id:currentUser.id,
+    data:data,
+    updated_at:new Date().toISOString()
+   });
+  if(error) console.error("クラウド保存エラー",error);
+ }
+}
 
-  // ===== 薬剤（58〜69）=====
-  {id:58,subject:"薬剤",q:"薬物のバイオアベイラビリティとは何を示すか。",a:["血漿タンパク結合率","投与量に対する全身循環に到達する未変化体の割合","腎排泄速度","薬物の溶解度のみ"],c:1,e:"バイオアベイラビリティは投与された薬物が未変化体として全身循環に到達する割合を示す。"},
-  {id:59,subject:"薬剤",q:"肝初回通過効果を受けやすい投与経路はどれか。",a:["静脈内投与","舌下投与","経口投与","経皮投与"],c:2,e:"経口薬は消化管から吸収された後、門脈を経て肝臓を通過する。"},
-  {id:60,subject:"薬剤",q:"薬物の血漿タンパク結合率が高い場合、一般にどうなるか。",a:["全量が遊離型になる","腎糸球体で必ず濾過される","代謝が必ず停止する","遊離型薬物の割合が小さい"],c:3,e:"薬物の薬理作用や組織移行には遊離型が重要であり、結合率が高いと遊離型割合は小さくなる。"},
-  {id:61,subject:"薬剤",q:"腎機能低下時に投与量調節を検討する主な理由はどれか。",a:["腎排泄型薬物が蓄積する可能性がある","すべての薬物の吸収がなくなる","肝代謝が必ず停止する","血漿タンパクが消失する"],c:0,e:"腎排泄型薬物は腎機能低下により排泄が遅れ、血中濃度が上昇する可能性がある。"},
-  {id:62,subject:"薬剤",q:"定常状態の血中濃度に到達するまでの時間を主に決めるものはどれか。",a:["投与経路のみ","消失半減期","錠剤の色","薬物の味"],c:1,e:"反復投与で定常状態に達する時間は、主に薬物の消失半減期に依存する。"},
-  {id:63,subject:"薬剤",q:"徐放性製剤の主な目的はどれか。",a:["薬物を完全に不活化する","吸収を必ずゼロにする","薬物放出を遅らせ作用を持続させる","初回通過効果を必ず増大させる"],c:2,e:"徐放性製剤は薬物の放出を制御し、血中濃度の変動を抑えて作用を持続させる。"},
-  {id:64,subject:"薬剤",q:"腸溶性製剤の主な特徴はどれか。",a:["口腔内で速やかに溶ける","胃内でのみ溶解する","必ず注射で投与する","胃内では溶けにくく腸内で溶解する"],c:3,e:"腸溶性製剤は胃酸に抵抗し、主に腸内で溶解するよう設計されている。"},
-  {id:65,subject:"薬剤",q:"薬物のクリアランスの説明として正しいのはどれか。",a:["単位時間当たりに薬物が除去される血漿量","薬物の分子量","薬物の溶解速度","投与後の最高血中濃度"],c:0,e:"クリアランスは単位時間当たりに薬物が完全に除去されたとみなされる血漿または血液の体積である。"},
-  {id:66,subject:"薬剤",q:"薬物の分布容積が大きい場合に考えられることはどれか。",a:["血管内にのみ存在する","組織へ広く分布している可能性がある","必ず腎排泄されない","血漿タンパク結合がゼロである"],c:1,e:"分布容積が大きい薬物は血漿中より組織に多く分布している可能性がある。"},
-  {id:67,subject:"薬剤",q:"弱酸性薬物が非イオン形になりやすい環境はどれか。",a:["強アルカリ性","中性のみ","酸性","どのpHでも同じ"],c:2,e:"弱酸性薬物はpHがpKaより低い酸性環境で非イオン形の割合が高くなる。"},
-  {id:68,subject:"薬剤",q:"TDMを実施する主な目的はどれか。",a:["薬剤の色を確認する","錠剤の硬度を測定する","包装状態を確認する","血中薬物濃度を測定して投与を最適化する"],c:3,e:"TDMは治療薬物モニタリングであり、血中濃度を参考に有効性と安全性を確保する。"},
-  {id:69,subject:"薬剤",q:"生物学的同等性試験で主に比較する指標はどれか。",a:["AUCやCmax","錠剤の色や形のみ","包装の大きさ","薬価のみ"],c:0,e:"生物学的同等性は主にAUCとCmaxなどの薬物動態パラメータで評価する。"},
+async function loadCloudData(){
+ if(!currentUser || !cloudEnabled) return;
+ const {data:row,error} = await supabase
+  .from("study_data")
+  .select("data")
+  .eq("user_id",currentUser.id)
+  .maybeSingle();
 
-  // ===== 病態・薬物治療（70〜84）=====
-  {id:70,subject:"病態・薬物治療",q:"2型糖尿病の病態として適切なのはどれか。",a:["インスリンが必ず完全欠乏する","インスリン分泌低下とインスリン抵抗性が関与する","自己免疫による膵β細胞破壊のみ","血糖値が常に低下する"],c:1,e:"2型糖尿病ではインスリン抵抗性と分泌能低下が複合的に関与する。"},
-  {id:71,subject:"病態・薬物治療",q:"心不全でよくみられる症状はどれか。",a:["縮瞳のみ","難聴のみ","労作時息切れ","皮膚の色素脱失のみ"],c:2,e:"心不全では肺うっ血や心拍出量低下により息切れ、浮腫、易疲労感などが生じる。"},
-  {id:72,subject:"病態・薬物治療",q:"気管支喘息の基本的な病態はどれか。",a:["肺胞の不可逆的破壊のみ","胸膜の石灰化","肺血管の閉塞のみ","気道の慢性炎症と可逆性気流制限"],c:3,e:"喘息は気道の慢性炎症を背景に、変動性の気流制限を生じる疾患である。"},
-  {id:73,subject:"病態・薬物治療",q:"胃食道逆流症で典型的にみられる症状はどれか。",a:["胸やけ","血尿","視野欠損","関節変形"],c:0,e:"胃食道逆流症では胃内容物の逆流により胸やけや呑酸が生じる。"},
-  {id:74,subject:"病態・薬物治療",q:"鉄欠乏性貧血で一般にみられる検査所見はどれか。",a:["血清フェリチン高値","血清フェリチン低値","血清鉄高値","総鉄結合能低値"],c:1,e:"鉄欠乏性貧血では貯蔵鉄を反映する血清フェリチンが低下する。"},
-  {id:75,subject:"病態・薬物治療",q:"慢性腎臓病の評価に用いられる指標はどれか。",a:["血中アミラーゼのみ","血清ビリルビンのみ","eGFR","血清アルブミンのみ"],c:2,e:"eGFRは推算糸球体濾過量であり、腎機能評価に用いられる。"},
-  {id:76,subject:"病態・薬物治療",q:"肝硬変でみられやすい所見はどれか。",a:["血小板数の著明な増加","血清アルブミンの増加","門脈圧の低下","門脈圧亢進"],c:3,e:"肝硬変では肝内血流抵抗が増加し、門脈圧亢進を生じることがある。"},
-  {id:77,subject:"病態・薬物治療",q:"関節リウマチの病態として正しいのはどれか。",a:["自己免疫が関与する慢性炎症性疾患","細菌感染のみで起こる疾患","骨折による急性疾患","関節軟骨の加齢変化のみ"],c:0,e:"関節リウマチは免疫異常が関与する慢性炎症性疾患で、滑膜炎や関節破壊を生じる。"},
-  {id:78,subject:"病態・薬物治療",q:"骨粗しょう症で増加するリスクはどれか。",a:["感染症","骨折","低血糖","気管支収縮"],c:1,e:"骨密度や骨質の低下により、脆弱性骨折のリスクが高くなる。"},
-  {id:79,subject:"病態・薬物治療",q:"甲状腺機能亢進症でみられやすい症状はどれか。",a:["徐脈","体重増加のみ","頻脈","低体温のみ"],c:2,e:"甲状腺ホルモン過剰により代謝が亢進し、頻脈や発汗、体重減少などがみられる。"},
-  {id:80,subject:"病態・薬物治療",q:"うつ病の治療で用いられる薬物はどれか。",a:["抗菌薬","抗真菌薬","抗血小板薬","選択的セロトニン再取り込み阻害薬"],c:3,e:"SSRIはセロトニン再取り込みを阻害し、うつ病治療に用いられる。"},
-  {id:81,subject:"病態・薬物治療",q:"パーキンソン病で主に減少する神経伝達物質はどれか。",a:["ドパミン","アセチルコリン","ヒスタミン","グルタミン酸のみ"],c:0,e:"黒質線条体系のドパミン神経細胞が変性し、線条体のドパミンが減少する。"},
-  {id:82,subject:"病態・薬物治療",q:"てんかん発作の基本的な病態はどれか。",a:["末梢神経の完全な消失","脳神経細胞の過剰な同期性放電","赤血球の破壊","腎尿細管の閉塞"],c:1,e:"てんかん発作は脳神経細胞の異常な過剰活動により生じる。"},
-  {id:83,subject:"病態・薬物治療",q:"市中肺炎の原因微生物として代表的な細菌はどれか。",a:["梅毒トレポネーマ","破傷風菌","肺炎球菌","結核菌のみ"],c:2,e:"肺炎球菌は市中肺炎の代表的な原因菌の一つである。"},
-  {id:84,subject:"病態・薬物治療",q:"アナフィラキシーの初期対応で第一選択となる薬物はどれか。",a:["経口抗菌薬","利尿薬","睡眠薬","アドレナリン筋肉内注射"],c:3,e:"アナフィラキシーでは大腿外側へのアドレナリン筋肉内注射が第一選択である。"},
+ if(error){
+  console.error(error);
+  return;
+ }
 
-  // ===== 法規・制度・倫理（85〜92）=====
-  {id:85,subject:"法規・制度・倫理",q:"薬剤師の主な任務として薬剤師法に規定されているものはどれか。",a:["調剤、医薬品の供給その他薬事衛生をつかさどること","医師の診断を代行すること","すべての医療行為を単独で行うこと","医療機関の経営を行うこと"],c:0,e:"薬剤師法第1条では、調剤、医薬品の供給その他薬事衛生をつかさどることを任務としている。"},
-  {id:86,subject:"法規・制度・倫理",q:"処方箋の保存期間として薬剤師法で定められている期間はどれか。",a:["1か月","3年間","10年間","永久"],c:1,e:"薬剤師法では、薬局開設者は調剤済み処方箋を調剤済みとなった日から3年間保存する。"},
-  {id:87,subject:"法規・制度・倫理",q:"薬剤師の守秘義務に関する説明として正しいのはどれか。",a:["退職すれば直ちに消滅する","患者の情報は自由に公開できる","正当な理由なく業務上知り得た秘密を漏らしてはならない","家族には常に無条件で開示できる"],c:2,e:"薬剤師には業務上知り得た秘密を漏らさない義務があり、退職後も適用される。"},
-  {id:88,subject:"法規・制度・倫理",q:"医薬品医療機器等法の主な目的として正しいのはどれか。",a:["学校教育のみの管理","労働時間の管理","道路交通の管理","医薬品等の品質、有効性及び安全性の確保"],c:3,e:"医薬品医療機器等法は医薬品、医療機器等の品質、有効性及び安全性の確保などを目的とする。"},
-  {id:89,subject:"法規・制度・倫理",q:"医療保険制度における患者の自己負担割合について正しいのはどれか。",a:["年齢や所得などにより異なる","すべての患者で常に0%","すべての患者で常に50%","医療機関が自由に決定する"],c:0,e:"自己負担割合は年齢や所得、制度上の区分などによって異なる。"},
-  {id:90,subject:"法規・制度・倫理",q:"インフォームド・コンセントの基本的な考え方はどれか。",a:["医療者が説明せずに決定する","十分な説明と理解に基づき患者が同意する","家族だけで常に決定する","患者の意思を確認しない"],c:1,e:"患者が必要な情報の説明を受け、理解したうえで自らの意思で同意することが基本である。"},
-  {id:91,subject:"法規・制度・倫理",q:"医薬品副作用被害救済制度の主な目的はどれか。",a:["医療費をすべて無料にする","医薬品の価格を決定する","適正使用でも発生した副作用被害を救済する","すべての疾病を予防する"],c:2,e:"医薬品を適正に使用したにもかかわらず発生した重篤な副作用被害を救済する制度である。"},
-  {id:92,subject:"法規・制度・倫理",q:"薬局における医薬品の販売時に重要な対応はどれか。",a:["患者の質問を受け付けない","副作用情報を伝えない","すべての商品を同じ方法で販売する","医薬品のリスク区分に応じた情報提供を行う"],c:3,e:"医薬品のリスク区分に応じて、薬剤師等による情報提供や確認を適切に行う。"},
+ if(row && row.data){
+  data = row.data;
+ }else{
+  // 初回ログイン時にゲストデータを引き継ぐ
+  await saveData();
+ }
+ saveLocal();
+}
 
-  // ===== 実務（93〜100）=====
-  {id:93,subject:"実務",q:"患者に薬を交付する前に確認すべき事項として最も適切なのはどれか。",a:["患者氏名と処方内容","患者の職業のみ","薬局の営業時間のみ","薬の製造会社の所在地のみ"],c:0,e:"患者誤認を防ぐため、患者氏名や処方内容、用法・用量などを確認する。"},
-  {id:94,subject:"実務",q:"薬剤服用歴に記録する内容として適切なのはどれか。",a:["薬剤師の私的な感想のみ","患者情報、処方内容、服薬状況、指導内容など","薬局周辺の天候のみ","他の患者の個人情報"],c:1,e:"薬剤服用歴には患者情報、処方内容、アレルギー歴、服薬状況、指導内容などを記録する。"},
-  {id:95,subject:"実務",q:"患者が薬の副作用を疑う症状を訴えた場合の対応として適切なのはどれか。",a:["必ず服薬を継続させる","訴えを無視する","症状や発現時期を確認し必要に応じて処方医へ情報提供する","自己判断で全薬剤を増量する"],c:2,e:"症状、発現時期、併用薬などを確認し、必要に応じて医師と連携する。"},
-  {id:96,subject:"実務",q:"吸入薬の服薬指導で重要なのはどれか。",a:["薬剤名だけを伝える","使用後の器具を必ず水に浸す","吸入手技の確認は不要","実際の吸入手技を確認し必要に応じて練習する"],c:3,e:"吸入薬は正しい吸入手技が効果に直結するため、実演や確認が重要である。"},
-  {id:97,subject:"実務",q:"抗菌薬を服用する患者への説明として適切なのはどれか。",a:["指示された用法・用量と服用期間を守る","症状が軽くなれば必ず自己判断で中止する","他人と薬を共有する","余った薬を次回の感染症に使う"],c:0,e:"抗菌薬は処方された用法・用量に従い、自己判断で中止や流用をしないよう説明する。"},
-  {id:98,subject:"実務",q:"インスリン自己注射の指導で重要なのはどれか。",a:["針を他人と共有する","注射部位のローテーションを説明する","毎回同じ部位だけに注射する","低血糖症状を説明しない"],c:1,e:"同一部位への反復注射を避け、注射部位を適切にローテーションする。"},
-  {id:99,subject:"実務",q:"患者が低血糖を疑う冷汗や手指の震えを訴えた場合、まず確認すべきことはどれか。",a:["視力検査のみ","体温のみ","血糖値や意識状態など","身長のみ"],c:2,e:"低血糖が疑われる場合は血糖値や意識状態を確認し、状態に応じて速やかに対応する。"},
-  {id:100,subject:"実務",q:"薬剤師が疑義照会を行う主な目的はどれか。",a:["薬局の売上を増やす","処方箋の発行枚数を増やす","患者の希望を無条件に処方へ反映する","処方内容の不明点や問題点を処方医に確認する"],c:3,e:"疑義照会は処方内容に疑問がある場合などに処方医へ確認し、安全で適切な薬物療法を確保するために行う。"}
-];
+window.toggleDark = function(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem(
+  "goukaku_dark",
+  document.body.classList.contains("dark") ? "1":"0"
+ );
+};
 
-  let session=[];
-let pos=0;
-let stats=JSON.parse(localStorage.getItem("goukakuStats")||'{"total":0,"correct":0,"wrong":[]}');
+if(localStorage.getItem("goukaku_dark")==="1"){
+ document.body.classList.add("dark");
+}
 
-subjects.forEach(s=>{
-  let option=document.createElement("option");
-  option.value=s;
-  option.textContent=s;
-  $("subject").appendChild(option);
+window.showPage = function(page){
+ ["home","subjects","study","wrong","stats","auth"].forEach(id=>{
+  document.getElementById(id).classList.toggle("hidden",id!==page);
+ });
+ if(page==="subjects") renderSubjects();
+ if(page==="home") updateDashboard();
+};
 
-  let card=document.createElement("button");
-  card.type="button";
-  card.className="card subject-card";
-  card.innerHTML=`<h3>${s}</h3><p>この科目の問題を解く →</p>`;
-  card.addEventListener("click",()=>{
-    $("subject").value=s;
-    $("mode").value="normal";
-    start();
-    $("practice").scrollIntoView({behavior:"smooth"});
+window.showAuth = ()=>showPage("auth");
+
+function renderSubjects(){
+ const el=document.getElementById("subjectList");
+ el.innerHTML="";
+ subjects.forEach(subject=>{
+  const count=bank.filter(q=>q.subject===subject).length;
+  const btn=document.createElement("button");
+  btn.className="subject";
+  btn.innerHTML=`<strong>${subject}</strong><span>${count}問収録</span>`;
+  btn.onclick=()=>startSubject(subject);
+  el.appendChild(btn);
+ });
+}
+
+function shuffle(arr){
+ return [...arr].sort(()=>Math.random()-.5);
+}
+
+function startSubject(subject){
+ queue=shuffle(bank.filter(q=>q.subject===subject));
+ queueIndex=0;
+ if(!queue.length){
+  alert("この科目の問題はまだ登録されていません。");
+  return;
+ }
+ showQuestion();
+}
+
+window.startRandom=function(){
+ queue=shuffle(bank);
+ queueIndex=0;
+ showQuestion();
+};
+
+function showQuestion(){
+ if(queueIndex>=queue.length){
+  alert("このセットは終了です！");
+  showPage("home");
+  return;
+ }
+ currentQuestion=queue[queueIndex];
+ selected=null;
+ answered=false;
+
+ // 選択肢もランダムに並び替え、正解番号を再計算
+ const options=currentQuestion.a.map((value,index)=>({value,index}));
+ const shuffled=shuffle(options);
+ currentQuestion.displayOptions=shuffled;
+ currentQuestion.displayCorrect=shuffled.findIndex(x=>x.index===currentQuestion.c);
+
+ document.getElementById("questionInfo").textContent=
+  `${currentQuestion.subject}　問題 ${queueIndex+1}/${queue.length}`;
+
+ document.getElementById("questionText").textContent=currentQuestion.q;
+ document.getElementById("explanation").classList.add("hidden");
+ document.getElementById("answerButton").classList.remove("hidden");
+ document.getElementById("nextButton").classList.add("hidden");
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+
+ shuffled.forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=`${index+1}. ${option.value}`;
+  btn.onclick=()=>selectOption(index,btn);
+  box.appendChild(btn);
+ });
+ showPage("study");
+}
+
+function selectOption(index,button){
+ if(answered)return;
+ selected=index;
+ document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+
+window.checkAnswer=function(){
+ if(selected===null){
+  alert("選択肢を選んでください。");
+  return;
+ }
+ if(answered)return;
+ answered=true;
+
+ const q=currentQuestion;
+ const correct=selected===q.displayCorrect;
+ const buttons=document.querySelectorAll(".option");
+
+ buttons.forEach((btn,index)=>{
+  btn.disabled=true;
+  if(index===q.displayCorrect)btn.classList.add("correct");
+  else if(index===selected)btn.classList.add("wrong");
+ });
+
+ data.answered[q.id]={
+  subject:q.subject,
+  correct:correct,
+  date:new Date().toISOString()
+ };
+
+ data.history.unshift({
+  id:q.id,correct:correct,date:new Date().toISOString()
+ });
+
+ if(!correct && !data.wrong.includes(q.id)){
+  data.wrong.push(q.id);
+ }
+ if(correct){
+  data.wrong=data.wrong.filter(id=>id!==q.id);
+ }
+
+ const explanation=document.getElementById("explanation");
+ explanation.classList.remove("hidden");
+ explanation.innerHTML=
+  `<strong style="color:${correct?'var(--good)':'var(--bad)'}">
+  ${correct?'正解！':'不正解'}
+  </strong><p>正解：${q.displayOptions[q.displayCorrect].value}</p>
+  <p>${q.e}</p>`;
+
+ document.getElementById("answerButton").classList.add("hidden");
+ document.getElementById("nextButton").classList.remove("hidden");
+ saveData();
+};
+
+window.nextQuestion=function(){
+ queueIndex++;
+ showQuestion();
+};
+
+window.toggleFavorite=function(){
+ if(!currentQuestion)return;
+ const id=currentQuestion.id;
+ if(data.favorites.includes(id)){
+  data.favorites=data.favorites.filter(x=>x!==id);
+  alert("お気に入りを解除しました");
+ }else{
+  data.favorites.push(id);
+  alert("お気に入りに登録しました");
+ }
+ saveData();
+};
+
+window.showWrong=function(){
+ const el=document.getElementById("wrongList");
+ el.innerHTML="";
+ const questions=bank.filter(q=>data.wrong.includes(q.id));
+ if(!questions.length){
+  el.textContent="現在、復習が必要な問題はありません。";
+ }else{
+  questions.forEach(q=>{
+   const btn=document.createElement("button");
+   btn.className="subject";
+   btn.style.width="100%";
+   btn.style.marginBottom="10px";
+   btn.textContent=q.subject+"： "+q.q;
+   btn.onclick=()=>{
+    queue=[q];queueIndex=0;showQuestion();
+   };
+   el.appendChild(btn);
   });
-  $("subjectCards").appendChild(card);
-});
+ }
+ showPage("wrong");
+};
 
-function saveStats(){
-  localStorage.setItem("goukakuStats",JSON.stringify(stats));
-  updateStats();
+window.showStats=function(){
+ const el=document.getElementById("statsContent");
+ const values=Object.values(data.answered);
+ const total=values.length;
+ const correct=values.filter(x=>x.correct).length;
+ let html=`<p>解答数：${total}問</p>
+ <p>正解数：${correct}問</p>
+ <p>正答率：${total?Math.round(correct/total*100):0}%</p><hr>`;
+ subjects.forEach(subject=>{
+  const qs=values.filter(x=>x.subject===subject);
+  const n=qs.length;
+  const c=qs.filter(x=>x.correct).length;
+  html+=`<p><strong>${subject}</strong>：${n}問 / 正答率 ${n?Math.round(c/n*100):0}%</p>`;
+ });
+ el.innerHTML=html;
+ showPage("stats");
+};
+
+function updateDashboard(){
+ const values=Object.values(data.answered);
+ const total=values.length;
+ const correct=values.filter(x=>x.correct).length;
+ document.getElementById("totalCount").textContent=total;
+ document.getElementById("accuracy").textContent=
+  `${total?Math.round(correct/total*100):0}%`;
+ document.getElementById("wrongCount").textContent=data.wrong.length;
+ const progress=Math.min(100,Math.round(total/Math.max(bank.length,1)*100));
+ document.getElementById("overallProgress").style.width=progress+"%";
+ document.getElementById("progressText").textContent=
+  `登録問題 ${bank.length}問中、${total}問に解答しました。`;
 }
 
-function updateStats(){
-  $("total").textContent=stats.total;
-  $("correct").textContent=stats.correct;
-  $("rate").textContent=stats.total
-    ?Math.round(stats.correct/stats.total*100)+"%"
-    :"0%";
+/* ===================================
+   会員登録・ログイン
+=================================== */
+window.signUp=async function(){
+ if(!cloudEnabled){
+  setAuthMessage("会員機能を有効にするにはSupabaseの設定が必要です。");
+  return;
+ }
+ const email=document.getElementById("email").value;
+ const password=document.getElementById("password").value;
+ if(!email || password.length<6){
+  setAuthMessage("メールアドレスと6文字以上のパスワードを入力してください。");
+  return;
+ }
+ const {error}=await supabase.auth.signUp({email,password});
+ if(error)setAuthMessage(error.message);
+ else setAuthMessage("登録手続きを受け付けました。確認メールをご確認ください。");
+};
+
+window.signIn=async function(){
+ if(!cloudEnabled){
+  setAuthMessage("会員機能を有効にするにはSupabaseの設定が必要です。");
+  return;
+ }
+ const email=document.getElementById("email").value;
+ const password=document.getElementById("password").value;
+ const {data:result,error}=await supabase.auth.signInWithPassword({email,password});
+ if(error){
+  setAuthMessage(error.message);
+  return;
+ }
+ currentUser=result.user;
+ await loadCloudData();
+ updateAccountLabel();
+ setAuthMessage("ログインしました。学習データを同期しました。");
+ showPage("home");
+};
+
+window.signOut=async function(){
+ if(!cloudEnabled)return;
+ await supabase.auth.signOut();
+ currentUser=null;
+ data=loadLocal();
+ updateAccountLabel();
+ setAuthMessage("ログアウトしました。");
+ showPage("home");
+};
+
+function setAuthMessage(message){
+ document.getElementById("authMessage").textContent=message;
 }
 
-function start(){
-  const s=$("subject").value;
-  const mode=$("mode").value;
-
-  session=bank.filter(q=>
-    (s==="all"||q.subject===s) &&
-    (mode!=="wrong"||stats.wrong.includes(q.id))
-  );
-
-  // 毎回問題の順番をシャッフル
-  for(let i=session.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [session[i],session[j]]=[session[j],session[i]];
-  }
-
-  // 前回と同じ問題が最初に来ないようにする
-  const lastId=localStorage.getItem("goukakuLastStartId");
-  if(session.length>1 && String(session[0].id)===lastId){
-    const j=1+Math.floor(Math.random()*(session.length-1));
-    [session[0],session[j]]=[session[j],session[0]];
-  }
-
-  if(!session.length){
-    $("question").textContent="対象の問題がありません。";
-    $("answers").innerHTML="";
-    $("next").disabled=true;
-    return;
-  }
-
-  localStorage.setItem("goukakuLastStartId",session[0].id);
-  pos=0;
-  show();
+function updateAccountLabel(){
+ document.getElementById("accountLabel").textContent=
+  currentUser ? "会員ログイン中":"ゲスト利用中";
 }
 
-function show(){
-  const q=session[pos];
-  $("position").textContent=(pos+1)+" / "+session.length+"問";
-  $("bar").style.width=((pos+1)/session.length*100)+"%";
-  $("question").textContent=q.q;
-  $("answers").innerHTML="";
-  $("feedback").classList.add("hidden");
-  $("next").disabled=true;
-
-  // 選択肢と正解情報をセットにしてシャッフル
-  const choices=q.a.map((answer,index)=>({
-    text:answer,
-    correct:index===q.c
-  }));
-
-  for(let i=choices.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [choices[i],choices[j]]=[choices[j],choices[i]];
-  }
-
-  // 表示上の正解位置を保存
-  q.displayCorrect=choices.findIndex(choice=>choice.correct);
-
-  choices.forEach((choice,i)=>{
-    const b=document.createElement("button");
-    b.className="answer";
-    b.textContent=(i+1)+". "+choice.text;
-    b.onclick=()=>check(i,b);
-    $("answers").appendChild(b);
-  });
+if(cloudEnabled){
+ const {data:sessionData}=await supabase.auth.getSession();
+ currentUser=sessionData.session?.user||null;
+ if(currentUser)await loadCloudData();
+ supabase.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  updateAccountLabel();
+ });
 }
 
-function check(selected,button){
-  const q=session[pos];
-  const buttons=$("answers").querySelectorAll("button");
+renderSubjects();
+updateDashboard();
+updateAccountLabel();
 
-  buttons.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===q.displayCorrect)b.classList.add("correct");
-  });
-
-  $("feedback").classList.remove("hidden");
-  stats.total++;
-
-  if(selected===q.displayCorrect){
-    stats.correct++;
-    // 正解できた問題は苦手問題リストから外す
-    stats.wrong=stats.wrong.filter(id=>id!==q.id);
-    $("result").textContent="正解です！";
-  }else{
-    $("result").textContent="不正解です。";
-    button.classList.add("incorrect");
-    if(!stats.wrong.includes(q.id))stats.wrong.push(q.id);
-  }
-
-  $("explanation").textContent=q.e;
-  $("next").disabled=false;
-  saveStats();
-}
-
-function nextQuestion(){
-  pos++;
-  if(pos>=session.length){
-    $("question").textContent="演習終了！お疲れさまでした。";
-    $("answers").innerHTML="";
-    $("feedback").classList.add("hidden");
-    $("next").disabled=true;
-    $("position").textContent="終了";
-    $("bar").style.width="100%";
-    return;
-  }
-  show();
-}
-
-function resetStats(){
-  if(!confirm("学習記録をリセットしますか？"))return;
-  stats={total:0,correct:0,wrong:[]};
-  saveStats();
-}
-
-updateStats();
 </script>
-
 </body>
 </html>
