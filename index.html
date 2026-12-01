@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,10 +6,34 @@
 <title>薬剤師国家試験 合格ナビ</title>
 <style>
 :root {
+  color-scheme: light;
   --blue:#176eae;
   --dark:#17324d;
   --line:#dce5ed;
   --bg:#f4f8fb;
+  --panel:#ffffff;
+  --card:#ffffff;
+  --answer:#edf5fb;
+  --answer-hover:#dceefa;
+  --muted:#607487;
+  --progress:#e5edf3;
+  --footer:#708090;
+  --shadow:0 5px 15px #176eae22;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --blue:#4da3df;
+  --dark:#e7eff7;
+  --line:#34485b;
+  --bg:#101923;
+  --panel:#192633;
+  --card:#1d2d3b;
+  --answer:#263b4d;
+  --answer-hover:#314e64;
+  --muted:#a9bac9;
+  --progress:#34485b;
+  --footer:#9aabba;
+  --shadow:0 5px 15px #00000055;
 }
 * { box-sizing:border-box; }
 body {
@@ -19,12 +42,34 @@ body {
   color:var(--dark);
   background:var(--bg);
   line-height:1.7;
+  transition:background .2s,color .2s;
 }
 header {
   background:linear-gradient(120deg,#176eae,#16466f);
   color:white;
-  padding:32px 20px;
+  padding:20px;
   text-align:center;
+}
+.header-tools {
+  max-width:1050px;
+  margin:0 auto 12px;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+#lastUpdated {
+  font-size:13px;
+  color:#e8f3fc;
+}
+#themeToggle {
+  padding:7px 12px;
+  border:1px solid #ffffff88;
+  background:#ffffff1c;
+  color:white;
+  border-radius:8px;
+  font-size:14px;
 }
 header h1 { margin:0 0 8px; }
 header p { margin:0; }
@@ -34,7 +79,7 @@ main {
   padding:0 16px;
 }
 section {
-  background:white;
+  background:var(--panel);
   border:1px solid var(--line);
   border-radius:13px;
   padding:20px;
@@ -47,7 +92,7 @@ h2 { margin-top:0; }
   gap:12px;
 }
 .card {
-  background:white;
+  background:var(--card);
   border:1px solid var(--line);
   border-radius:12px;
   padding:16px;
@@ -63,7 +108,7 @@ h2 { margin-top:0; }
 .subject-card:hover {
   border-color:var(--blue);
   transform:translateY(-2px);
-  box-shadow:0 5px 15px #176eae22;
+  box-shadow:var(--shadow);
 }
 button,select {
   padding:10px 14px;
@@ -81,29 +126,34 @@ button:disabled {
   opacity:.45;
   cursor:not-allowed;
 }
-select { background:white; }
+select {
+  background:var(--panel);
+  color:var(--dark);
+}
 .answer {
   display:block;
   width:100%;
   margin:9px 0;
   text-align:left;
-  background:#edf5fb;
+  background:var(--answer);
   color:var(--dark);
   border:1px solid var(--line);
 }
-.answer:hover { background:#dceefa; }
+.answer:hover { background:var(--answer-hover); }
 .answer.correct {
   background:#d9f3df;
+  color:#173b23;
   border-color:#58a76b;
 }
 .answer.incorrect {
   background:#ffe3e3;
+  color:#641f1f;
   border-color:#d66;
 }
-.small { font-size:13px; color:#607487; }
+.small { font-size:13px; color:var(--muted); }
 .hidden { display:none; }
 .progress {
-  background:#e5edf3;
+  background:var(--progress);
   height:9px;
   border-radius:20px;
   overflow:hidden;
@@ -117,13 +167,24 @@ select { background:white; }
 footer {
   text-align:center;
   padding:25px;
-  color:#708090;
+  color:var(--footer);
+}
+@media (max-width:600px) {
+  header { padding:16px 12px; }
+  .header-tools { justify-content:center; }
+  #lastUpdated { width:100%; text-align:center; }
+  main { margin:16px auto; padding:0 10px; }
+  section { padding:16px; }
 }
 </style>
 </head>
 <body>
 
 <header>
+  <div class="header-tools">
+    <span id="lastUpdated">最終更新：2026年12月1日 18:08</span>
+    <button id="themeToggle" type="button" aria-pressed="false" onclick="toggleTheme()">🌙 ダークモード</button>
+  </div>
   <h1>薬剤師国家試験 合格ナビ</h1>
   <p>科目別学習・問題演習・苦手問題の復習</p>
 </header>
@@ -138,12 +199,14 @@ footer {
 
 <section id="practice">
   <h2>問題演習</h2>
+
   <p>
     <label for="subject">科目：</label>
     <select id="subject">
       <option value="all">全科目</option>
     </select>
   </p>
+
   <p>
     <label for="mode">出題方法：</label>
     <select id="mode">
@@ -152,18 +215,22 @@ footer {
       <option value="wrong">間違えた問題</option>
     </select>
   </p>
+
   <button onclick="start()">演習を開始する</button>
 </section>
 
 <section id="quiz">
   <p id="position">0問</p>
   <div class="progress"><div id="bar"></div></div>
+
   <h2 id="question">演習を開始してください。</h2>
   <div id="answers"></div>
+
   <div id="feedback" class="hidden">
     <h3 id="result"></h3>
     <p id="explanation"></p>
   </div>
+
   <button id="next" onclick="nextQuestion()" disabled>
     次の問題へ
   </button>
@@ -189,12 +256,37 @@ footer {
 </footer>
 
 <script>
+const $=id=>document.getElementById(id);
+
+// サイト内容を実際に更新したとき、この日時を手動で変更してください。
+const LAST_UPDATED = "2026年12月1日 18:08";
+$("lastUpdated").textContent = "最終更新：" + LAST_UPDATED;
+
+// ダークモード設定。初回は端末の表示設定を参考にし、以後は選択を保存します。
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const dark = theme === "dark";
+  const button = $("themeToggle");
+  button.textContent = dark ? "☀️ ライトモード" : "🌙 ダークモード";
+  button.setAttribute("aria-pressed", String(dark));
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute("data-theme") || "light";
+  const next = current === "dark" ? "light" : "dark";
+  localStorage.setItem("goukakuTheme", next);
+  applyTheme(next);
+}
+const savedTheme = localStorage.getItem("goukakuTheme");
+const initialTheme = savedTheme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+applyTheme(initialTheme);
+
 const subjects = [
  "物理","化学","生物","衛生","薬理",
  "薬剤","病態・薬物治療","法規・制度・倫理","実務"
 ];
 
-const bank = [
+// 問題データ
+  const bank = [
 /* ===== 物理：12問 ===== */
 {id:1,subject:"物理",q:"放射能のSI単位はどれか。",a:["Gy","Sv","Bq","J"],c:2,e:"放射能の単位はベクレル（Bq）である。"},
 {id:2,subject:"物理",q:"吸光度と透過率の関係を表す式はどれか。",a:["A＝−log10T","A＝log10T","A＝T²","A＝1/T"],c:0,e:"吸光度Aは透過率Tを用いてA＝−log10Tと表される。"},
@@ -313,12 +405,9 @@ const bank = [
 {id:99,subject:"実務",q:"冷所保存が必要な医薬品の管理で適切なのはどれか。",a:["定められた温度範囲を維持し温度を確認する","直射日光の当たる場所に置く","温度記録を一切行わない","冷凍すれば必ずよい"],c:0,e:"医薬品ごとの貯法に従い、適切な温度管理と記録を行う。"},
 {id:100,subject:"実務",q:"患者が複数の医療機関から薬を処方されている場合、薬剤師が確認すべきことはどれか。",a:["重複投薬や相互作用","患者の趣味のみ","薬局の営業時間","薬の広告内容"],c:0,e:"服薬状況を把握し、重複投薬や相互作用などの問題を確認する。"}
 ];
-
-let session=[];
+  let session=[];
 let pos=0;
 let stats=JSON.parse(localStorage.getItem("goukakuStats")||'{"total":0,"correct":0,"wrong":[]}');
-
-const $=id=>document.getElementById(id);
 
 subjects.forEach(s=>{
   let option=document.createElement("option");
@@ -361,7 +450,7 @@ function start(){
     (mode!=="wrong"||stats.wrong.includes(q.id))
   );
 
-  // 問題の順番をシャッフル
+  // 毎回問題の順番をシャッフル
   for(let i=session.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [session[i],session[j]]=[session[j],session[i]];
@@ -378,9 +467,6 @@ function start(){
     $("question").textContent="対象の問題がありません。";
     $("answers").innerHTML="";
     $("next").disabled=true;
-    $("position").textContent="0問";
-    $("bar").style.width="0%";
-    $("feedback").classList.add("hidden");
     return;
   }
 
@@ -389,10 +475,8 @@ function start(){
   show();
 }
 
-/* 選択肢をシャッフルして表示する */
 function show(){
   const q=session[pos];
-
   $("position").textContent=(pos+1)+" / "+session.length+"問";
   $("bar").style.width=((pos+1)/session.length*100)+"%";
   $("question").textContent=q.q;
@@ -400,20 +484,18 @@ function show(){
   $("feedback").classList.add("hidden");
   $("next").disabled=true;
 
-  // 選択肢と正解情報をセットにする
+  // 選択肢と正解情報をセットにしてシャッフル
   const choices=q.a.map((answer,index)=>({
     text:answer,
     correct:index===q.c
   }));
 
-  // Fisher-Yates法で選択肢をシャッフル
   for(let i=choices.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [choices[i],choices[j]]=[choices[j],choices[i]];
   }
 
-  // シャッフル後の正解位置を保存
-  q.displayChoices=choices;
+  // 表示上の正解位置を保存
   q.displayCorrect=choices.findIndex(choice=>choice.correct);
 
   choices.forEach((choice,i)=>{
@@ -425,33 +507,27 @@ function show(){
   });
 }
 
-/* シャッフル後の正解位置を使って採点する */
 function check(selected,button){
   const q=session[pos];
   const buttons=$("answers").querySelectorAll("button");
 
   buttons.forEach((b,i)=>{
     b.disabled=true;
-
-    if(i===q.displayCorrect){
-      b.classList.add("correct");
-    }
+    if(i===q.displayCorrect)b.classList.add("correct");
   });
 
   $("feedback").classList.remove("hidden");
-
   stats.total++;
 
   if(selected===q.displayCorrect){
     stats.correct++;
+    // 正解できた問題は苦手問題リストから外す
+    stats.wrong=stats.wrong.filter(id=>id!==q.id);
     $("result").textContent="正解です！";
   }else{
     $("result").textContent="不正解です。";
     button.classList.add("incorrect");
-
-    if(!stats.wrong.includes(q.id)){
-      stats.wrong.push(q.id);
-    }
+    if(!stats.wrong.includes(q.id))stats.wrong.push(q.id);
   }
 
   $("explanation").textContent=q.e;
@@ -461,7 +537,6 @@ function check(selected,button){
 
 function nextQuestion(){
   pos++;
-
   if(pos>=session.length){
     $("question").textContent="演習終了！お疲れさまでした。";
     $("answers").innerHTML="";
@@ -471,13 +546,11 @@ function nextQuestion(){
     $("bar").style.width="100%";
     return;
   }
-
   show();
 }
 
 function resetStats(){
   if(!confirm("学習記録をリセットしますか？"))return;
-
   stats={total:0,correct:0,wrong:[]};
   saveStats();
 }
