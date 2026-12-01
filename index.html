@@ -12,7 +12,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .logo{font-size:20px;font-weight:850;color:var(--blue);text-decoration:none}.nav{display:flex;gap:15px;flex-wrap:wrap}.nav a{font-size:14px;color:#40546a;text-decoration:none}
 .hero{background:linear-gradient(120deg,#145b94,#48a6d6);color:white;text-align:center;padding:54px 18px}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.3;margin:0 0 12px}.hero p{margin:0 auto 22px;max-width:680px;color:#e8f5fc}
 main{max-width:1050px;margin:30px auto;padding:0 17px}.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}.btn.light{background:#fff;color:var(--blue)}.btn.alt{background:#edf5fa;color:var(--blue)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}.card,.panel,.quiz{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 4px 15px #1c416008}.stat{font-size:27px;font-weight:850;color:var(--blue)}.muted,.small{font-size:13px;color:var(--muted)}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}.card,.panel,.quiz{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 4px 15px #1c416008}.subject-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}.subject-card:hover,.subject-card:focus-visible{border-color:var(--blue);box-shadow:0 5px 18px #176eae22;transform:translateY(-2px);outline:none}.subject-card:focus-visible{outline:3px solid #8bc5ec;outline-offset:2px}.stat{font-size:27px;font-weight:850;color:var(--blue)}.muted,.small{font-size:13px;color:var(--muted)}
 section{margin:32px 0}h2{font-size:23px;border-left:5px solid #2387c2;padding-left:12px;margin:0 0 15px}.card h3{margin:0 0 5px;color:var(--blue);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
 .ad{margin:25px 0;padding:17px;border:1px dashed #aab9c8;border-radius:10px;text-align:center;background:#fff;color:#8192a3;font-size:13px}
 .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:13px 0}select{padding:10px;border:1px solid #cbd8e3;border-radius:8px;background:#fff;font:inherit}
@@ -172,7 +172,14 @@ function renderStats(){
  $("score").textContent=`累計回答数：${stats.answered}　正解数：${stats.correct}`;
 }
 function $(id){return document.getElementById(id)}
-subjects.forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;$("subject").appendChild(o);let c=document.createElement("div");c.className="card";c.innerHTML=`<h3>${s}</h3><p>${bank.filter(q=>q.subject===s).length}問を収録（同一テーマの出題形式違いを含む）</p>`;$("subjectCards").appendChild(c)});
+subjects.forEach(s=>{
+ let o=document.createElement("option");o.value=s;o.textContent=s;$("subject").appendChild(o);
+ let c=document.createElement("button");c.type="button";c.className="card subject-card";
+ c.setAttribute("aria-label",`${s}の問題演習を始める`);
+ c.innerHTML=`<h3>${s}</h3><p>${bank.filter(q=>q.subject===s).length}問を収録（同一テーマの出題形式違いを含む）</p><p class="small" style="margin-top:8px;color:var(--blue)">この科目を学習する →</p>`;
+ c.addEventListener("click",()=>{$("subject").value=s;$("mode").value="normal";start();$("practice").scrollIntoView({behavior:"smooth",block:"start"});});
+ $("subjectCards").appendChild(c);
+});
 $("total").textContent=bank.length.toLocaleString()+"問";
 function start(forceWrong=false){
  const s=$("subject").value,mode=forceWrong?"wrong":$("mode").value;
