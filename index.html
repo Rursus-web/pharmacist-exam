@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="薬剤師国家試験対策。薬理学などの一問一答、オリジナル問題、解説で合格を目指す学習サイト。">
+<title>薬剤師国家試験 合格ナビ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans JP",sans-serif;
+color:#243448;background:#f5f8fc;line-height:1.7}
+header{background:#fff;padding:16px 5%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #e5eaf0}
+.logo{font-size:21px;font-weight:800;color:#1675b9}
+nav a{margin-left:15px;color:#40546a;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#176eae,#48a6d6);
+color:white;padding:65px 8%;text-align:center}
+.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 12px}
+.hero p{margin:0 0 25px}
+.btn{display:inline-block;background:#fff;color:#176eae;
+padding:12px 25px;border-radius:9px;text-decoration:none;font-weight:bold}
+main{max-width:1000px;margin:35px auto;padding:0 18px}
+h2{font-size:23px;border-left:5px solid #2387c2;padding-left:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{background:white;padding:22px;border-radius:13px;
+box-shadow:0 3px 14px #1c41600c}
+.card h3{margin-top:0;color:#176eae}
+.ad{background:#fff;border:1px dashed #aab9c8;
+padding:20px;text-align:center;color:#8494a4;margin:25px 0;
+border-radius:10px;font-size:13px}
+.quiz{background:#fff;padding:25px;border-radius:14px;margin-top:20px}
+.question{font-size:18px;font-weight:bold}
+.answers{display:grid;gap:10px;margin:20px 0}
+.answers button{padding:14px;text-align:left;border:1px solid #d6e0e9;
+background:#f8fbfe;border-radius:9px;cursor:pointer;font-size:15px}
+.answers button:hover{background:#e8f4fc}
+.answers button:disabled{cursor:default}
+#feedback{padding:15px;border-radius:9px;background:#eef5fa}
+#feedback:empty{display:none}
+select{padding:10px;border-radius:8px;border:1px solid #ccd8e3}
+.product{border:1px solid #e1e8ef;border-radius:12px;padding:20px;background:white}
+.product a{color:#1675b9;font-weight:bold}
+footer{text-align:center;background:#18364f;color:white;padding:30px 15px;margin-top:50px}
+footer a{color:white;margin:8px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">薬剤師 合格ナビ</div>
+ <nav>
+  <a href="#study">問題演習</a>
+  <a href="#materials">教材</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <h1>薬剤師国家試験、合格への一歩を。</h1>
+ <p>毎日10分の問題演習で、合格力を育てよう。</p>
+ <a class="btn" href="#study">無料で問題を解く</a>
+</section>
+
+<main>
+ <h2>学習メニュー</h2>
+ <div class="grid">
+  <div class="card"><h3>📚 過去問・演習</h3><p>問題を解いて知識を定着。</p></div>
+  <div class="card"><h3>🧠 一問一答</h3><p>スキマ時間に重要事項を暗記。</p></div>
+  <div class="card"><h3>💊 薬理学</h3><p>薬の作用機序や副作用を学ぶ。</p></div>
+  <div class="card"><h3>📝 詳細解説</h3><p>正解だけでなく理由も理解。</p></div>
+ </div>
+
+ <div class="ad">
+  広告掲載スペース<br>
+  ※広告サービスの審査通過後に広告コードを設置
+ </div>
+
+ <section id="study">
+  <h2>今日の一問</h2>
+  <p>科目を選んで問題に挑戦しましょう。</p>
+  <select id="subject">
+   <option value="all">すべての科目</option>
+   <option value="薬理学">薬理学</option>
+   <option value="病態・薬物治療">病態・薬物治療</option>
+   <option value="衛生">衛生</option>
+  </select>
+  <div class="quiz">
+   <p id="category">薬理学</p>
+   <div class="question" id="question"></div>
+   <div class="answers" id="answers"></div>
+   <div id="feedback"></div>
+   <p id="score">回答数：0　正解数：0</p>
+   <button class="btn" id="next" style="background:#176eae;color:white;display:none">次の問題へ</button>
+  </div>
+ </section>
+
+ <section id="materials">
+  <h2>合格を目指すおすすめ教材</h2>
+  <div class="grid">
+   <div class="product">
+    <h3>薬理学 重要事項まとめ</h3>
+    <p>作用機序・受容体・副作用を整理するオリジナル教材。</p>
+    <strong>販売価格：設定してください</strong><br>
+    <a href="#" >教材の購入ページ（準備中）</a>
+   </div>
+   <div class="product">
+    <h3>一問一答 暗記シート</h3>
+    <p>毎日の復習に使えるオリジナルPDF教材。</p>
+    <strong>販売価格：設定してください</strong><br>
+    <a href="#">教材の購入ページ（準備中）</a>
+   </div>
+  </div>
+ </section>
+
+ <div class="ad">
+  広告掲載スペース
+ </div>
+</main>
+
+<footer>
+ <p>薬剤師国家試験 合格ナビ</p>
+ <p>学習を応援する独立した教育サイトです。</p>
+ <a href="#">運営者情報</a>
+ <a href="#">プライバシーポリシー</a>
+ <a href="#">お問い合わせ</a>
+ <p>© 2026 薬剤師 合格ナビ</p>
+</footer>
+
+<script>
+const questions=[
+ {subject:"薬理学",q:"β1受容体を主に刺激し、心収縮力を増強する薬物はどれか。",a:["アテノロール","ドブタミン","プラゾシン","プロプラノロール"],correct:1,ex:"ドブタミンは主にβ1受容体を刺激し、心収縮力を増強する。"},
+ {subject:"薬理学",q:"ACE阻害薬の代表的な副作用はどれか。",a:["空咳","低血糖","歯肉増殖","聴覚障害"],correct:0,ex:"ACE阻害薬ではブラジキニンの分解が抑制され、空咳が生じることがある。"},
+ {subject:"病態・薬物治療",q:"2型糖尿病の治療で、食事療法と運動療法はどの位置づけか。",a:["補助的な治療にすぎない","基本となる治療","薬物療法開始後は禁止","インスリン使用時だけ必要"],correct:1,ex:"食事療法と運動療法は2型糖尿病治療の基本であり、個々の患者に合わせて継続する。"},
+ {subject:"衛生",q:"標準予防策（スタンダードプリコーション）の対象はどれか。",a:["感染症と診断された患者だけ","血液だけ","すべての患者","入院患者だけ"],correct:2,ex:"標準予防策は、すべての患者の血液・体液などを感染性があるものとして扱う考え方である。"}
+];
+let pool=[],index=0,answered=0,correct=0,locked=false;
+const $=id=>document.getElementById(id);
+function start(){
+ const s=$("subject").value;
+ pool=questions.filter(q=>s==="all"||q.subject===s);
+ index=0;
+ show();
+}
+function show(){
+ locked=false;
+ $("feedback").textContent="";
+ $("next").style.display="none";
+ if(index>=pool.length){
+  $("question").textContent="この科目の問題は終了です！";
+  $("answers").innerHTML="";
+  return;
+ }
+ const q=pool[index];
+ $("category").textContent=q.subject;
+ $("question").textContent=q.q;
+ $("answers").innerHTML="";
+ q.a.forEach((a,i)=>{
+  const b=document.createElement("button");
+  b.textContent=(i+1)+". "+a;
+  b.onclick=()=>answer(i);
+  $("answers").appendChild(b);
+ });
+}
+function answer(n){
+ if(locked)return;
+ locked=true;
+ const q=pool[index];
+ answered++;
+ const ok=n===q.correct;
+ if(ok)correct++;
+ [...$("answers").children].forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct)b.style.border="2px solid #219767";
+  if(i===n&&!ok)b.style.border="2px solid #d65b5b";
+ });
+ $("feedback").textContent=(ok?"正解！":"不正解。正解は「"+q.a[q.correct]+"」です。")+" 解説："+q.ex;
+ $("score").textContent="回答数："+answered+"　正解数："+correct+
+ "　正答率："+Math.round(correct/answered*100)+"%";
+ $("next").style.display="inline-block";
+}
+$("next").onclick=()=>{index++;show()};
+$("subject").onchange=start;
+start();
+</script>
+</body>
+</html>
