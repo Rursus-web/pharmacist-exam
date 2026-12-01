@@ -1,209 +1,376 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="薬剤師国家試験対策。9領域のオリジナル問題、解説、復習機能を備えた無料学習サイト。">
-<meta name="theme-color" content="#176eae">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>薬剤師国家試験 合格ナビ</title>
 <style>
-:root{--blue:#176eae;--navy:#17364f;--ink:#243448;--muted:#66788a;--line:#dce6ee;--bg:#f5f8fc;--green:#16845d;--red:#c64e4e}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.head{max-width:1100px;margin:auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:20px;font-weight:850;color:var(--blue);text-decoration:none}.nav{display:flex;gap:15px;flex-wrap:wrap}.nav a{font-size:14px;color:#40546a;text-decoration:none}
-.hero{background:linear-gradient(120deg,#145b94,#48a6d6);color:white;text-align:center;padding:54px 18px}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.3;margin:0 0 12px}.hero p{margin:0 auto 22px;max-width:680px;color:#e8f5fc}
-main{max-width:1050px;margin:30px auto;padding:0 17px}.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}.btn.light{background:#fff;color:var(--blue)}.btn.alt{background:#edf5fa;color:var(--blue)}.btn:disabled{opacity:.45;cursor:not-allowed}
-.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}.card,.panel,.quiz{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 4px 15px #1c416008}.subject-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}.subject-card:hover,.subject-card:focus-visible{border-color:var(--blue);box-shadow:0 5px 18px #176eae22;transform:translateY(-2px);outline:none}.subject-card:focus-visible{outline:3px solid #8bc5ec;outline-offset:2px}.stat{font-size:27px;font-weight:850;color:var(--blue)}.muted,.small{font-size:13px;color:var(--muted)}
-section{margin:32px 0}h2{font-size:23px;border-left:5px solid #2387c2;padding-left:12px;margin:0 0 15px}.card h3{margin:0 0 5px;color:var(--blue);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
-.ad{margin:25px 0;padding:17px;border:1px dashed #aab9c8;border-radius:10px;text-align:center;background:#fff;color:#8192a3;font-size:13px}
-.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:13px 0}select{padding:10px;border:1px solid #cbd8e3;border-radius:8px;background:#fff;font:inherit}
-.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.progress{height:8px;background:#e7eef4;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#2387c2;width:0}
-.question{font-size:19px;font-weight:750;margin:15px 0}.answers{display:grid;gap:9px}.answers button{padding:13px;text-align:left;border:1px solid #d6e0e9;border-radius:9px;background:#f8fbfe;font:inherit;cursor:pointer}.answers button:disabled{cursor:default}.answers button.ok{border:2px solid var(--green);background:#effaf5}.answers button.ng{border:2px solid var(--red);background:#fff4f4}
-.feedback{margin-top:13px;padding:14px;background:#eef5fa;border-radius:9px}.feedback.good{background:#effaf5}.feedback.bad{background:#fff4f4}.hidden{display:none!important}
-.notice{background:#fff8e8;border:1px solid #f1dfb6;padding:13px;border-radius:9px;font-size:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-footer{background:var(--navy);color:white;text-align:center;padding:28px 14px;margin-top:45px}footer a{color:white;margin:0 8px}
-@media(max-width:650px){.head{align-items:flex-start;flex-direction:column}.hero{padding:42px 16px}.two{grid-template-columns:1fr}.quiz{padding:15px}}
-</style></head>
+:root {
+  --blue:#176eae;
+  --dark:#17324d;
+  --line:#dce5ed;
+  --bg:#f4f8fb;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans JP",sans-serif;
+  color:var(--dark);
+  background:var(--bg);
+  line-height:1.7;
+}
+header {
+  background:linear-gradient(120deg,#176eae,#16466f);
+  color:white;
+  padding:32px 20px;
+  text-align:center;
+}
+header h1 { margin:0 0 8px; }
+header p { margin:0; }
+main {
+  max-width:1050px;
+  margin:25px auto;
+  padding:0 16px;
+}
+section {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  margin-bottom:20px;
+}
+h2 { margin-top:0; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  text-align:left;
+}
+.subject-card {
+  width:100%;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:.2s;
+}
+.subject-card:hover {
+  border-color:var(--blue);
+  transform:translateY(-2px);
+  box-shadow:0 5px 15px #176eae22;
+}
+button,select {
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  font-size:15px;
+}
+button {
+  cursor:pointer;
+  background:var(--blue);
+  color:white;
+  border:0;
+}
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+select { background:white; }
+.answer {
+  display:block;
+  width:100%;
+  margin:9px 0;
+  text-align:left;
+  background:#edf5fb;
+  color:var(--dark);
+  border:1px solid var(--line);
+}
+.answer:hover { background:#dceefa; }
+.answer.correct {
+  background:#d9f3df;
+  border-color:#58a76b;
+}
+.answer.incorrect {
+  background:#ffe3e3;
+  border-color:#d66;
+}
+.small { font-size:13px; color:#607487; }
+.hidden { display:none; }
+.progress {
+  background:#e5edf3;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+#bar {
+  height:100%;
+  background:#2695d2;
+  width:0;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#708090;
+}
+</style>
+</head>
 <body>
-<header><div class="head"><a class="logo" href="#">💊 薬剤師 合格ナビ</a><nav class="nav"><a href="#subjects">科目別学習</a><a href="#practice">問題演習</a><a href="#review">復習</a><a href="#about">サイトについて</a></nav></div></header>
-<section class="hero"><h1>薬剤師国家試験、合格への一歩を。</h1><p>9領域のオリジナル問題と解説で、毎日の学習をサポート。まずは無料で1問から。</p><a class="btn light" href="#practice">無料で問題を解く ↓</a></section>
+
+<header>
+  <h1>薬剤師国家試験 合格ナビ</h1>
+  <p>科目別学習・問題演習・苦手問題の復習</p>
+</header>
+
 <main>
-<div class="stats">
- <div class="card"><div class="muted">問題データベース</div><div class="stat" id="total">1,008問</div><div class="muted">9領域・オリジナル練習問題</div></div>
- <div class="card"><div class="muted">回答数</div><div class="stat" id="answered">0</div><div class="muted">このブラウザに保存</div></div>
- <div class="card"><div class="muted">累計正答率</div><div class="stat" id="rate">—</div><div class="muted">回答後に表示</div></div>
- <div class="card"><div class="muted">復習待ち</div><div class="stat" id="wrong">0</div><div class="muted">間違えた問題</div></div>
-</div>
-<div class="ad">広告掲載スペース<br>広告サービスの審査・承認後に、指定された広告コードを設置してください。</div>
-<section id="subjects"><h2>9領域から学ぶ</h2><div class="grid" id="subjectCards"></div></section>
-<section id="practice"><h2>オリジナル問題演習</h2><p>科目と出題方法を選択して挑戦しましょう。回答後に正解・解説が表示されます。</p>
-<div class="controls"><select id="subject"><option value="all">すべての領域</option></select><select id="mode"><option value="normal">通常出題</option><option value="random">ランダム出題</option><option value="wrong">間違えた問題</option></select><button class="btn" id="start">出題する</button></div>
-<div class="quiz"><div class="qmeta"><span id="category">準備完了</span><span id="position">—</span></div><div class="progress"><span id="bar"></span></div><div class="question" id="question">「出題する」を押して学習を始めましょう。</div><div class="answers" id="answers"></div><div class="feedback hidden" id="feedback" aria-live="polite"></div>
-<div class="controls"><button class="btn" id="next" disabled>次の問題</button><button class="btn alt" id="bookmark" disabled>☆ あとで復習</button></div><p class="small" id="score">回答数：0　正解数：0</p></div></section>
-<section id="review"><h2>復習・学習記録</h2><div class="two"><div class="panel"><h3>間違えた問題</h3><p id="reviewText">まだ復習する問題はありません。</p><button class="btn alt" id="reviewStart">間違えた問題を解く</button></div><div class="panel"><h3>学習データ</h3><p class="small">学習履歴はこのブラウザ内に保存されます。別端末とは同期されません。</p><button class="btn alt" id="reset">学習記録をリセット</button></div></div></section>
-<div class="ad">広告掲載スペース（記事下・コンテンツ間）</div>
-<section id="about"><h2>このサイトについて</h2><div class="notice"><b>学習上の注意：</b>本サイトは学習支援を目的とする独立した教材です。問題は国家試験の公式過去問ではありません。内容・正答・解説は公開前および更新時に薬剤師等の専門家による確認が必要です。医療上の判断には最新の添付文書、ガイドライン、法令等を確認してください。</div><p class="small">広告収入での運営を想定しています。広告配信には運営者情報、プライバシーポリシー、お問い合わせ窓口、Cookie等の説明、広告事業者の審査・設定が必要です。</p></section>
+
+<section>
+  <h2>科目別に学習する</h2>
+  <p>学習したい科目を選んでください。</p>
+  <div id="subjectCards" class="grid"></div>
+</section>
+
+<section id="practice">
+  <h2>問題演習</h2>
+
+  <p>
+    <label for="subject">科目：</label>
+    <select id="subject">
+      <option value="all">全科目</option>
+    </select>
+  </p>
+
+  <p>
+    <label for="mode">出題方法：</label>
+    <select id="mode">
+      <option value="normal">通常演習（ランダム）</option>
+      <option value="random">ランダム演習</option>
+      <option value="wrong">間違えた問題</option>
+    </select>
+  </p>
+
+  <button onclick="start()">演習を開始する</button>
+</section>
+
+<section id="quiz">
+  <p id="position">0問</p>
+  <div class="progress"><div id="bar"></div></div>
+
+  <h2 id="question">演習を開始してください。</h2>
+  <div id="answers"></div>
+
+  <div id="feedback" class="hidden">
+    <h3 id="result"></h3>
+    <p id="explanation"></p>
+  </div>
+
+  <button id="next" onclick="nextQuestion()" disabled>
+    次の問題へ
+  </button>
+</section>
+
+<section>
+  <h2>学習状況</h2>
+  <p>回答数：<strong id="total">0</strong></p>
+  <p>正解数：<strong id="correct">0</strong></p>
+  <p>正答率：<strong id="rate">0%</strong></p>
+  <button onclick="resetStats()">学習記録をリセット</button>
+</section>
+
+<section>
+  <h2>広告掲載スペース</h2>
+  <p class="small">広告を掲載する場合は、広告配信サービスの審査・設定が必要です。</p>
+</section>
+
 </main>
-<footer><b>薬剤師国家試験 合格ナビ</b><p>薬剤師国家試験合格を目指す学習者のための独立した教育サイト</p><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">お問い合わせ</a><p class="small" style="color:#cbd8e3">© 2026 薬剤師国家試験 合格ナビ</p></footer>
+
+<footer>
+  薬剤師国家試験 合格ナビ
+</footer>
+
 <script>
-const subjects=["物理","化学","生物","衛生","薬理","薬剤","病態・薬物治療","法規・制度・倫理","実務"];
-/* 基礎となる知識カード。実運用前に全問題を専門家が校閲してください。 */
-const facts={
-"物理":[
-["pHの定義","水素イオン濃度の常用対数に負号を付けた値","−log₁₀[H⁺]",["log₁₀[H⁺]","−log₁₀[OH⁻]","[H⁺]×[OH⁻]"],"pHは水素イオン濃度の常用対数にマイナスを付けた値として表す。"],
-["一次反応の速度式","反応速度は反応物濃度の1乗に比例する","v=k[A]",["v=k[A]²","v=k","v=k/[A]"],"一次反応では反応速度は反応物濃度[A]の1乗に比例する。"],
-["放射能のSI単位","放射性核種の壊変数を表す単位","ベクレル（Bq）",["グレイ（Gy）","シーベルト（Sv）","クーロン（C）"],"ベクレルは放射能の単位。グレイは吸収線量、シーベルトは等価線量・実効線量に用いる。"],
-["弱酸性薬物の非イオン形","pHがpKaより低い条件で割合が高くなる","pHがpKaより低い",["pHがpKaより高い","pHと常に無関係","温度だけで決まる"],"弱酸HAではpHがpKaより低いと非解離形HAの割合が高くなる。"],
-["Beer-Lambertの法則","吸光度は濃度と光路長に比例する","溶液の濃度と光路長",["温度のみ","溶媒の体積のみ","光源の距離のみ"],"吸光度Aはモル吸光係数ε、濃度c、光路長lの積A=εclで表される。"],
-["半減期","薬物量または濃度が半分になるまでの時間","消失半減期",["最大血中濃度","分布容積のみ","溶解度"],"半減期は薬物量または濃度が半分になるまでの時間を表す。"],
-["モル濃度","溶液1 L中に含まれる溶質の物質量","mol/L",["g/Lのみ","mol/kgのみ","mg/mLのみ"],"モル濃度は溶液の体積を基準とした物質量濃度である。"],
-["拡散","濃度勾配に従う正味の移動","高濃度側から低濃度側",["低濃度側から高濃度側のみ","ATPを必ず消費する移動","担体を必ず必要とする移動"],"単純拡散は濃度勾配に従い、一般にATPを直接消費しない。"]
-],
-"化学":[
-["カルボン酸の官能基","カルボキシ基を有する","−COOH",["−CHO","−OHのみ","−NH₂"],"カルボン酸はカルボキシ基（−COOH）を有する。"],
-["ベンゼンの電子状態","π電子が環全体に非局在化している","π電子の非局在化",["局在した単結合のみ","炭素原子はsp³混成","π電子を持たない"],"ベンゼンでは6個のπ電子が環状に非局在化し、芳香族性を示す。"],
-["アミド結合","カルボニル炭素と窒素の結合","カルボニル炭素と窒素",["酸素と酸素","リンと硫黄","炭素とハロゲン"],"アミド結合はカルボン酸由来のカルボニル炭素と窒素との結合。ペプチド結合もその一種。"],
-["鏡像異性体","互いに鏡像で重ね合わせできない関係","鏡像で重ね合わせできない",["完全に重ね合わせ可能","分子量が必ず異なる","必ず結合順序が異なる"],"エナンチオマーは鏡像関係にあり、通常は重ね合わせることができない。"],
-["エステルの加水分解","一般にアルコールとカルボン酸等を生じる","アルコールとカルボン酸またはその塩",["アルカンと水素","エーテルと酸素","アルデヒドと窒素"],"エステルは加水分解によりアルコールとカルボン酸（塩基性条件ではカルボン酸塩）を与える。"],
-["アミノ酸の基本構造","アミノ基とカルボキシ基を持つ","アミノ基とカルボキシ基",["リン酸基と糖のみ","アルデヒド基のみ","ステロイド骨格のみ"],"一般的なα-アミノ酸は同一炭素にアミノ基とカルボキシ基を持つ。"],
-["酸化の定義","電子を失う変化","電子を失うこと",["電子を受け取ること","必ず水素を得ること","必ず中和すること"],"酸化は電子を失う変化、還元は電子を受け取る変化として定義できる。"],
-["共有結合","原子間で電子対を共有する結合","電子対の共有",["陽イオンと陰イオンの静電引力のみ","金属中の自由電子のみ","水素結合のみ"],"共有結合は原子間で電子対を共有して形成される。"]
-],
-"生物":[
-["ATP産生に重要な細胞小器官","酸化的リン酸化の主な場","ミトコンドリア",["リソソーム","ゴルジ体","中心体"],"ミトコンドリアは酸化的リン酸化の場であり、ATP産生に重要。"],
-["DNAに通常含まれる塩基","RNAでは通常ウラシルに置き換わる塩基","チミン",["ウラシル","リボース","リン酸"],"DNAはチミンを含み、RNAでは通常チミンの代わりにウラシルを含む。"],
-["抗体産生細胞","活性化B細胞から分化する細胞","形質細胞",["好中球","赤血球","血小板"],"B細胞が分化した形質細胞が抗体を産生する。"],
-["細胞膜の基本構造","両親媒性分子が形成する膜構造","リン脂質二重層",["セルロース単層","核酸二重層","グリコーゲン層"],"細胞膜はリン脂質二重層を基本骨格とし、膜タンパク質などを含む。"],
-["タンパク質の基本単位","ペプチド結合で連結される単位","アミノ酸",["脂肪酸","単糖","ヌクレオチド"],"タンパク質はアミノ酸がペプチド結合で連結した高分子。"],
-["リボソームの役割","mRNAの情報に基づく過程","タンパク質合成",["脂質二重層の形成","DNA複製のみ","ATPの貯蔵"],"リボソームは翻訳の場であり、タンパク質を合成する。"],
-["自然免疫の特徴","病原体に対する初期防御","迅速で非特異的な防御",["抗原特異的な記憶のみ","抗体産生のみ","獲得免疫後にだけ働く"],"自然免疫は病原体侵入に対する迅速な初期防御を担う。"],
-["減数分裂","染色体数が半減する細胞分裂","配偶子形成に関わる分裂",["体細胞の染色体数を倍増する分裂","細胞小器官だけを分ける過程","タンパク質分解"],"減数分裂では染色体数が半減し、生殖細胞形成に関与する。"]
-],
-"衛生":[
-["罹患率","一定期間に新たに発生した疾病の頻度","新規患者の発生頻度",["ある時点の有病者割合のみ","死亡者の平均年齢","検査の特異度"],"罹患率・発生率は一定期間に新たに発生した疾病の頻度を表す。"],
-["一次予防","疾病の発生そのものを防ぐ取り組み","健康増進や予防接種",["発症後のリハビリテーション","早期発見の検診","合併症の治療"],"一次予防は疾病の発生を防ぐ取り組み。健康増進や予防接種などが含まれる。"],
-["水道水の消毒","水道水の消毒に広く使用されるもの","塩素",["窒素","ヘリウム","二酸化炭素"],"水道水の消毒には塩素または塩素化合物が用いられる。"],
-["HACCP","危害要因分析と重要管理点の管理","危害要因分析と重要管理点の管理",["最終製品の抜き取り検査だけ","食品添加物の全面禁止","消費者の自己責任化"],"HACCPは危害要因を分析し、重要管理点を継続的に管理する衛生管理手法。"],
-["標準予防策","感染対策の基本的な対象","すべての患者",["感染症と診断された患者のみ","手術患者のみ","小児患者のみ"],"標準予防策はすべての患者の血液・体液等を感染性があるものとして扱う。"],
-["感度","疾患を有する者を検査陽性と判定する割合","真陽性率",["真陰性率","陽性的中率","有病率"],"感度は疾患を有する者のうち検査陽性となる割合。"],
-["特異度","疾患を有しない者を検査陰性と判定する割合","真陰性率",["真陽性率","罹患率","死亡率"],"特異度は疾患を有しない者のうち検査陰性となる割合。"],
-["食中毒予防の基本","細菌性食中毒予防の基本原則の一つ","十分な加熱",["調理後の長時間常温放置","手洗いを避ける","生肉と調理済み食品の器具共用"],"食品の十分な加熱、低温保存、二次汚染防止などが重要。"]
-],
-"薬理":[
-["β₁受容体刺激薬","心収縮力を増強する代表的薬物","ドブタミン",["アテノロール","プラゾシン","プロプラノロール"],"ドブタミンは主にβ₁受容体を刺激し、心収縮力を増強する。"],
-["ACE阻害薬の副作用","ブラジキニン分解抑制と関連する症状","空咳",["歯肉増殖","聴覚障害","錐体外路症状"],"ACE阻害によりブラジキニン分解が抑制され、空咳が生じることがある。"],
-["ワルファリンの作用","ビタミンK依存性凝固因子の活性化を抑える機序","ビタミンKエポキシド還元酵素の阻害",["トロンビンの直接阻害","P2Y12受容体遮断","プラスミン直接活性化"],"ワルファリンはビタミンKエポキシド還元酵素複合体を阻害する。"],
-["サルブタモール","短時間作用性β₂刺激薬の主な作用","気管支拡張",["気管支収縮","H₁受容体遮断","ロイコトリエン産生促進"],"サルブタモールはβ₂受容体を刺激し、気管支平滑筋を弛緩させる。"],
-["スタチン系薬","コレステロール合成を抑制する標的酵素","HMG-CoA還元酵素",["ACE","Na⁺/K⁺-ATPase","COX-2"],"スタチン系薬はHMG-CoA還元酵素を阻害し、肝臓でのコレステロール合成を抑える。"],
-["アトロピン","ムスカリン受容体に対する作用","ムスカリン受容体遮断",["ニコチン受容体刺激","β₁受容体遮断","ドパミンD₂受容体刺激"],"アトロピンはムスカリン受容体を遮断する抗コリン薬。"],
-["オメプラゾール","胃酸分泌を抑制する標的","H⁺,K⁺-ATPase",["ヒスタミンH₁受容体","ドパミンD₂受容体","β₂受容体"],"オメプラゾールなどのPPIは胃壁細胞のプロトンポンプを阻害する。"],
-["ナロキソン","主に拮抗する受容体","オピオイド受容体",["GABA-A受容体","NMDA受容体","インスリン受容体"],"ナロキソンはオピオイド受容体拮抗薬で、オピオイドによる呼吸抑制等に用いられる。"]
-],
-"薬剤":[
-["定常状態到達時間","反復投与で定常状態に近づく時間を主に決める要因","消失半減期",["錠剤の色","薬物の苦味","服用時刻のみ"],"定常状態への到達時間は主に消失半減期に依存し、一般に約4〜5半減期が目安。"],
-["バイオアベイラビリティ","未変化体として全身循環に到達する割合・速度","全身循環に到達する未変化体の割合・速度",["薬物の苦味","尿の色調","分子量そのもの"],"バイオアベイラビリティは未変化体として全身循環に到達する割合・速度を示す。"],
-["腎機能低下時の投与設計","腎排泄型薬物で検討する対応","用量または投与間隔の調整",["必ず投与量を増やす","全患者で用量固定","服用時刻だけを変更"],"腎機能低下時は薬物特性と腎機能に応じて用量・投与間隔を検討する。"],
-["徐放性製剤","薬物放出を制御する主な目的","血中濃度変動や投与回数の低減",["有効成分を無効化","吸収を完全に防止","全副作用の消失"],"徐放性製剤は薬物放出を制御し、血中濃度変動や投与回数を抑えることを目指す。"],
-["肝初回通過効果","影響を受けやすい投与経路","経口投与",["静脈内投与","筋肉内投与","経皮投与"],"経口薬は消化管吸収後に門脈を経て肝臓を通るため、初回通過効果を受けることがある。"],
-["分布容積","血漿中濃度と体内薬物量の関係を示す見かけの容積","体内薬物量を血漿中濃度で除した値",["薬物の溶解度そのもの","尿量","投与速度"],"見かけの分布容積は体内薬物量と血漿中濃度の関係を表す指標。"],
-["クリアランス","単位時間当たりに薬物が除去される血漿容積","単位時間当たりの薬物除去能力を表す容積",["薬物の分子量","錠剤の硬度","最高血中濃度のみ"],"クリアランスは単位時間当たりに薬物が除去される血漿容積として表される。"],
-["TDM","血中濃度測定を用いた投与設計","治療薬物モニタリング",["経皮吸収試験","無作為化比較試験","薬剤疫学調査"],"TDMは血中薬物濃度等を測定し、治療効果と安全性を高める投与設計に活用する。"]
-],
-"病態・薬物治療":[
-["2型糖尿病の基本治療","薬物療法と並行して基本となる取り組み","食事療法と運動療法",["薬物療法開始後は禁止","インスリン使用時だけ必要","実施しない"],"食事療法と運動療法は2型糖尿病治療の基本で、患者に合わせて継続する。"],
-["喘息の長期管理","気道炎症を抑える中心的薬剤","吸入ステロイド薬",["抗菌薬の常用","鎮咳薬のみ","利尿薬"],"吸入ステロイド薬は喘息の長期管理で重要な抗炎症薬。"],
-["鉄欠乏性貧血","貯蔵鉄を反映し低下しやすい検査値","血清フェリチン",["総鉄結合能","不飽和鉄結合能","トランスフェリン濃度"],"鉄欠乏性貧血では貯蔵鉄を反映する血清フェリチンが低下することが多い。"],
-["プロトンポンプ阻害薬","胃酸分泌を抑える標的","胃壁細胞のH⁺,K⁺-ATPase",["胃酸分泌の促進","胆汁酸合成酵素","胃排出の完全停止"],"PPIは胃壁細胞のH⁺,K⁺-ATPaseを阻害し胃酸分泌を抑制する。"],
-["抗菌薬選択","感染症治療で考慮する要素","患者背景・重症度・想定起因菌",["全患者に同一薬を投与","培養結果を常に無視","軽快後に自己判断で中断"],"患者背景、重症度、想定起因菌、耐性状況、検査結果等を踏まえて選択する。"],
-["心不全の評価","うっ血や心負荷の評価に用いられるバイオマーカー","BNPまたはNT-proBNP",["HbA1cのみ","血清アミラーゼのみ","尿酸のみ"],"BNPやNT-proBNPは心不全の診断補助や病態評価に用いられる。"],
-["骨粗鬆症","骨折リスク評価で重要な病態","骨強度の低下",["骨格筋量の増加","軟骨の肥厚のみ","血糖値の上昇"],"骨粗鬆症では骨強度が低下し、骨折リスクが高まる。"],
-["高血圧の生活習慣介入","治療で推奨される取り組みの一つ","減塩",["食塩摂取の増加","運動の全面禁止","喫煙の継続"],"高血圧管理では減塩、適正体重、運動、節酒、禁煙などが重要。"]
-],
-"法規・制度・倫理":[
-["薬剤師の任務を定める法律","薬剤師の免許や業務等を規定する法律","薬剤師法",["道路交通法","建築基準法","食品表示法"],"薬剤師の任務、免許、業務などは薬剤師法に規定される。"],
-["医薬品医療機器等法の目的","医薬品等に関する基本的な確保事項","品質・有効性・安全性の確保",["自動車の安全基準","学校教育課程の策定","労働時間の規制"],"医薬品医療機器等法は医薬品等の品質、有効性及び安全性の確保などを目的とする。"],
-["処方箋調剤時の確認","薬剤師が確認すべき内容","処方内容・患者情報・用法用量",["処方箋の色だけ","患者の職業だけ","薬局の営業時間だけ"],"処方内容の妥当性、患者情報、相互作用、重複投薬等を確認する。"],
-["インフォームド・コンセント","医療における基本的な考え方","説明と理解に基づく患者の同意",["医療者の一方的決定","情報提供の禁止","同意なしの情報公開"],"患者が説明を受け理解したうえで、自らの意思で同意することが基本。"],
-["個人情報の取扱い","医療情報を扱う際の基本","利用目的や法令に従い適切に管理",["誰にでも自由に開示","目的を問わず無制限に利用","安全管理を行わない"],"個人情報は利用目的や法令に従い、必要な安全管理措置を講じて取り扱う。"],
-["疑義照会","処方内容に疑問がある場合の対応","処方医等に確認する",["疑問を残したまま調剤","患者に判断を丸投げ","処方箋を破棄する"],"処方内容に疑義がある場合、必要な確認を行い適切に対応する。"],
-["守秘義務","患者情報の取扱い","正当な理由なく秘密を漏らさない",["SNSに投稿する","知人に自由に話す","目的なく公開する"],"薬剤師は業務上知り得た秘密を正当な理由なく漏らしてはならない。"],
-["医療倫理","患者中心の医療で尊重すべきもの","患者の尊厳と意思",["医療者の都合のみ","患者への説明回避","差別的な対応"],"患者の尊厳・価値観・意思を尊重し、適切な情報提供と意思決定支援を行う。"]
-],
-"実務":[
-["調剤過誤防止","調剤時の安全対策として適切なもの","処方監査と複数段階の確認",["確認工程を省略","類似薬名を確認しない","記録を残さない"],"処方監査、調剤、最終鑑査、患者確認など複数段階の安全対策が重要。"],
-["服薬指導","患者に確認・説明する内容","用法用量・期待効果・注意すべき副作用",["薬の色だけ","薬価だけ","製造会社の所在地だけ"],"患者の理解度や状況に合わせ、用法用量、効果、副作用、保管等を説明する。"],
-["疑義照会","処方内容に不明点や問題がある場合","処方医等へ確認する",["自己判断で変更する","何も確認せず調剤","患者に処方変更を決めてもらう"],"疑義がある場合は処方医等へ確認し、解決してから適切に調剤する。"],
-["医薬品保管","保管条件を確認する際に参照する情報","添付文書等に記載された貯法",["薬剤師の経験だけ","包装の色だけ","患者の希望だけ"],"医薬品ごとの貯法・温度条件等を添付文書や製品情報で確認する。"],
-["副作用情報","副作用が疑われる事象への対応","患者状態を確認し必要な報告・連携を行う",["記録せず放置","自己判断で情報を隠す","全薬剤を一律中止する"],"患者の安全を優先し、状態確認、医療機関との連携、必要な報告・記録を行う。"],
-["感染対策","標準予防策の基本","手指衛生と適切な個人防護具",["手袋をすれば手指衛生不要","患者ごとの器具共用","汚染区域と清潔区域を混同"],"手指衛生、適切な個人防護具、器具管理などを状況に応じて実施する。"],
-["退院時支援","薬剤師が確認する事項","入院中・退院後の薬物療法の継続性",["退院後の薬剤情報を共有しない","服薬状況を確認しない","患者の疑問を聞かない"],"退院後も安全に薬物療法を継続できるよう、薬剤情報や服薬支援を連携する。"],
-["ハイリスク薬","安全管理で重要なこと","薬剤特性に応じた重点的な確認",["通常薬と同じ確認を省略","用量単位を確認しない","患者情報を参照しない"],"ハイリスク薬は薬剤特性に応じ、用量、投与経路、患者状態等を重点的に確認する。"]
-]
-};
-const stems=[
- t=>`${t}について、正しい説明はどれか。`,
- t=>`${t}に関する記述として適切なのはどれか。`,
- t=>`${t}の理解として最も適切なものはどれか。`,
- t=>`${t}に関する次の記述のうち、正しいものはどれか。`
+const subjects = [
+ "物理","化学","生物","衛生","薬理",
+ "薬剤","病態・薬物治療","法規・制度・倫理","実務"
 ];
-let bank=[];
-subjects.forEach((s,si)=>{
- const list=facts[s];
- list.forEach((f,fi)=>{
-  for(let v=0;v<14;v++){
-   const distractors=[...f[3]];
-   const shift=(v+fi+si)%distractors.length;
-   const opts=[f[2],...distractors.slice(shift),...distractors.slice(0,shift)].slice(0,4);
-   // Deterministic shuffling: correct answer position varies among four choices.
-   const correct=(v+fi+si)%4;
-   const ordered=opts.slice();
-   const answer=ordered.shift();
-   ordered.splice(correct,0,answer);
-   bank.push({id:`${si+1}-${fi+1}-${v+1}`,subject:s,q:stems[v%stems.length](f[0]),a:ordered,correct,ex:f[4]});
-  }
- });
-});
-let session=[],pos=0,locked=false,stats=load();
-function load(){try{return JSON.parse(localStorage.getItem("goukakuNaviStats"))||{answered:0,correct:0,wrong:[]}}catch(e){return{answered:0,correct:0,wrong:[]}}}
-function save(){localStorage.setItem("goukakuNaviStats",JSON.stringify(stats));renderStats()}
-function renderStats(){
- $("answered").textContent=stats.answered;$("wrong").textContent=stats.wrong.length;
- $("rate").textContent=stats.answered?Math.round(stats.correct/stats.answered*100)+"%":"—";
- $("reviewText").textContent=stats.wrong.length?`復習待ちは${stats.wrong.length}問です。復習問題に挑戦しましょう。`:"まだ復習する問題はありません。";
- $("score").textContent=`累計回答数：${stats.answered}　正解数：${stats.correct}`;
+
+// 問題データ
+const bank = [
+{
+ id:1, subject:"薬理",
+ q:"アセチルコリンエステラーゼを阻害する薬物はどれか。",
+ a:["アトロピン","ネオスチグミン","プロプラノロール","アドレナリン"],
+ c:1,
+ e:"ネオスチグミンはアセチルコリンエステラーゼを可逆的に阻害する。"
+},
+{
+ id:2, subject:"薬理",
+ q:"β遮断薬に分類される薬物はどれか。",
+ a:["アムロジピン","プロプラノロール","フロセミド","ロサルタン"],
+ c:1,
+ e:"プロプラノロールはβ受容体を遮断する薬物である。"
+},
+{
+ id:3, subject:"薬剤",
+ q:"薬物の血中濃度が半分になるまでの時間を何というか。",
+ a:["分布容積","半減期","クリアランス","バイオアベイラビリティ"],
+ c:1,
+ e:"半減期は血中薬物濃度が半分になるまでの時間である。"
+},
+{
+ id:4, subject:"衛生",
+ q:"食品衛生法の主な目的はどれか。",
+ a:["医療保険の運営","食品の安全性確保","医薬品の価格決定","病院の設備基準"],
+ c:1,
+ e:"食品衛生法は食品の安全性を確保し、健康被害を防止することを目的とする。"
 }
-function $(id){return document.getElementById(id)}
+];
+
+let session=[];
+let pos=0;
+let stats=JSON.parse(localStorage.getItem("goukakuStats")||'{"total":0,"correct":0,"wrong":[]}');
+
+const $=id=>document.getElementById(id);
+
 subjects.forEach(s=>{
- let o=document.createElement("option");o.value=s;o.textContent=s;$("subject").appendChild(o);
- let c=document.createElement("button");c.type="button";c.className="card subject-card";
- c.setAttribute("aria-label",`${s}の問題演習を始める`);
- c.innerHTML=`<h3>${s}</h3><p>${bank.filter(q=>q.subject===s).length}問を収録（同一テーマの出題形式違いを含む）</p><p class="small" style="margin-top:8px;color:var(--blue)">この科目を学習する →</p>`;
- c.addEventListener("click",()=>{$("subject").value=s;$("mode").value="normal";start();$("practice").scrollIntoView({behavior:"smooth",block:"start"});});
- $("subjectCards").appendChild(c);
+  let option=document.createElement("option");
+  option.value=s;
+  option.textContent=s;
+  $("subject").appendChild(option);
+
+  let card=document.createElement("button");
+  card.type="button";
+  card.className="card subject-card";
+  card.innerHTML=`<h3>${s}</h3><p>この科目の問題を解く →</p>`;
+  card.addEventListener("click",()=>{
+    $("subject").value=s;
+    $("mode").value="normal";
+    start();
+    $("practice").scrollIntoView({behavior:"smooth"});
+  });
+  $("subjectCards").appendChild(card);
 });
-$("total").textContent=bank.length.toLocaleString()+"問";
-function start(forceWrong=false){
- const s=$("subject").value,mode=forceWrong?"wrong":$("mode").value;
- session=bank.filter(q=>(s==="all"||q.subject===s)&&(mode!=="wrong"||stats.wrong.includes(q.id)));
- if(mode==="random")session.sort(()=>Math.random()-.5);
- if(!session.length){$("question").textContent="対象の問題がありません。科目または出題方法を変更してください。";$("answers").innerHTML="";$("feedback").classList.add("hidden");$("next").disabled=true;$("bookmark").disabled=true;$("position").textContent="0問";$("bar").style.width="0";return}
- pos=0;show();
+
+function saveStats(){
+  localStorage.setItem("goukakuStats",JSON.stringify(stats));
+  updateStats();
 }
+
+function updateStats(){
+  $("total").textContent=stats.total;
+  $("correct").textContent=stats.correct;
+  $("rate").textContent=stats.total
+    ?Math.round(stats.correct/stats.total*100)+"%"
+    :"0%";
+}
+
+function start(){
+  const s=$("subject").value;
+  const mode=$("mode").value;
+
+  session=bank.filter(q=>
+    (s==="all"||q.subject===s) &&
+    (mode!=="wrong"||stats.wrong.includes(q.id))
+  );
+
+  // 毎回問題の順番をシャッフル
+  for(let i=session.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [session[i],session[j]]=[session[j],session[i]];
+  }
+
+  // 前回と同じ問題が最初に来ないようにする
+  const lastId=localStorage.getItem("goukakuLastStartId");
+  if(session.length>1 && String(session[0].id)===lastId){
+    const j=1+Math.floor(Math.random()*(session.length-1));
+    [session[0],session[j]]=[session[j],session[0]];
+  }
+
+  if(!session.length){
+    $("question").textContent="対象の問題がありません。";
+    $("answers").innerHTML="";
+    $("next").disabled=true;
+    return;
+  }
+
+  localStorage.setItem("goukakuLastStartId",session[0].id);
+  pos=0;
+  show();
+}
+
 function show(){
- locked=false;$("feedback").className="feedback hidden";$("next").disabled=true;$("bookmark").disabled=false;
- const q=session[pos];$("category").textContent=q.subject;$("position").textContent=`${pos+1} / ${session.length}`;
- $("bar").style.width=(pos/session.length*100)+"%";$("question").textContent=q.q;$("answers").innerHTML="";
- q.a.forEach((a,i)=>{let b=document.createElement("button");b.textContent=`${i+1}. ${a}`;b.onclick=()=>answer(i);$("answers").appendChild(b)});
+  const q=session[pos];
+  $("position").textContent=(pos+1)+" / "+session.length+"問";
+  $("bar").style.width=((pos+1)/session.length*100)+"%";
+  $("question").textContent=q.q;
+  $("answers").innerHTML="";
+  $("feedback").classList.add("hidden");
+  $("next").disabled=true;
+
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.textContent=(i+1)+". "+answer;
+    b.onclick=()=>check(i,b);
+    $("answers").appendChild(b);
+  });
 }
-function answer(n){
- if(locked)return;locked=true;const q=session[pos],ok=n===q.correct;stats.answered++;if(ok){stats.correct++;stats.wrong=stats.wrong.filter(id=>id!==q.id)}else if(!stats.wrong.includes(q.id))stats.wrong.push(q.id);
- [...$("answers").children].forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.classList.add("ok");if(i===n&&!ok)b.classList.add("ng")});
- $("feedback").className="feedback "+(ok?"good":"bad");$("feedback").textContent=(ok?"正解！ ":"不正解。正解は「"+q.a[q.correct]+"」です。 ")+q.ex;
- $("next").disabled=false;$("bookmark").disabled=false;$("bar").style.width=((pos+1)/session.length*100)+"%";save();
+
+function check(selected,button){
+  const q=session[pos];
+  const buttons=$("answers").querySelectorAll("button");
+
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.c)b.classList.add("correct");
+  });
+
+  $("feedback").classList.remove("hidden");
+
+  stats.total++;
+
+  if(selected===q.c){
+    stats.correct++;
+    $("result").textContent="正解です！";
+  }else{
+    $("result").textContent="不正解です。";
+    button.classList.add("incorrect");
+    if(!stats.wrong.includes(q.id))stats.wrong.push(q.id);
+  }
+
+  $("explanation").textContent=q.e;
+  $("next").disabled=false;
+  saveStats();
 }
-$("start").onclick=()=>start();$("reviewStart").onclick=()=>{$("mode").value="wrong";$("subject").value="all";start(true)};
-$("next").onclick=()=>{if(pos<session.length-1){pos++;show()}else{$("question").textContent="このセットは終了です。お疲れさまでした！";$("answers").innerHTML="";$("category").textContent="完了";$("position").textContent=`${session.length} / ${session.length}`;$("next").disabled=true;$("bookmark").disabled=true}};
-$("bookmark").onclick=()=>{if(!locked)return;const id=session[pos].id;if(!stats.wrong.includes(id))stats.wrong.push(id);save();$("bookmark").textContent="✓ 復習リストに追加済み"};
-$("reset").onclick=()=>{if(confirm("このブラウザに保存した学習記録を削除しますか？")){stats={answered:0,correct:0,wrong:[]};save()}};
-renderStats();
+
+function nextQuestion(){
+  pos++;
+  if(pos>=session.length){
+    $("question").textContent="演習終了！お疲れさまでした。";
+    $("answers").innerHTML="";
+    $("feedback").classList.add("hidden");
+    $("next").disabled=true;
+    $("position").textContent="終了";
+    $("bar").style.width="100%";
+    return;
+  }
+  show();
+}
+
+function resetStats(){
+  if(!confirm("学習記録をリセットしますか？"))return;
+  stats={total:0,correct:0,wrong:[]};
+  saveStats();
+}
+
+updateStats();
 </script>
-</body></html>
+
+</body>
+</html>
