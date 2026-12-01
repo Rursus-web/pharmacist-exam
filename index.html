@@ -1,4 +1,207 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薬剤師国家試験 合格ナビ</title>
+<style>
+:root {
+  --blue:#176eae;
+  --dark:#17324d;
+  --line:#dce5ed;
+  --bg:#f4f8fb;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans JP",sans-serif;
+  color:var(--dark);
+  background:var(--bg);
+  line-height:1.7;
+}
+header {
+  background:linear-gradient(120deg,#176eae,#16466f);
+  color:white;
+  padding:32px 20px;
+  text-align:center;
+}
+header h1 { margin:0 0 8px; }
+header p { margin:0; }
+main {
+  max-width:1050px;
+  margin:25px auto;
+  padding:0 16px;
+}
+section {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  margin-bottom:20px;
+}
+h2 { margin-top:0; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  text-align:left;
+}
+.subject-card {
+  width:100%;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  transition:.2s;
+}
+.subject-card:hover {
+  border-color:var(--blue);
+  transform:translateY(-2px);
+  box-shadow:0 5px 15px #176eae22;
+}
+button,select {
+  padding:10px 14px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  font-size:15px;
+}
+button {
+  cursor:pointer;
+  background:var(--blue);
+  color:white;
+  border:0;
+}
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+select { background:white; }
+.answer {
+  display:block;
+  width:100%;
+  margin:9px 0;
+  text-align:left;
+  background:#edf5fb;
+  color:var(--dark);
+  border:1px solid var(--line);
+}
+.answer:hover { background:#dceefa; }
+.answer.correct {
+  background:#d9f3df;
+  border-color:#58a76b;
+}
+.answer.incorrect {
+  background:#ffe3e3;
+  border-color:#d66;
+}
+.small { font-size:13px; color:#607487; }
+.hidden { display:none; }
+.progress {
+  background:#e5edf3;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+#bar {
+  height:100%;
+  background:#2695d2;
+  width:0;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#708090;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>薬剤師国家試験 合格ナビ</h1>
+  <p>科目別学習・問題演習・苦手問題の復習</p>
+</header>
+
+<main>
+
+<section>
+  <h2>科目別に学習する</h2>
+  <p>学習したい科目を選んでください。</p>
+  <div id="subjectCards" class="grid"></div>
+</section>
+
+<section id="practice">
+  <h2>問題演習</h2>
+
+  <p>
+    <label for="subject">科目：</label>
+    <select id="subject">
+      <option value="all">全科目</option>
+    </select>
+  </p>
+
+  <p>
+    <label for="mode">出題方法：</label>
+    <select id="mode">
+      <option value="normal">通常演習（ランダム）</option>
+      <option value="random">ランダム演習</option>
+      <option value="wrong">間違えた問題</option>
+    </select>
+  </p>
+
+  <button onclick="start()">演習を開始する</button>
+</section>
+
+<section id="quiz">
+  <p id="position">0問</p>
+  <div class="progress"><div id="bar"></div></div>
+
+  <h2 id="question">演習を開始してください。</h2>
+  <div id="answers"></div>
+
+  <div id="feedback" class="hidden">
+    <h3 id="result"></h3>
+    <p id="explanation"></p>
+  </div>
+
+  <button id="next" onclick="nextQuestion()" disabled>
+    次の問題へ
+  </button>
+</section>
+
+<section>
+  <h2>学習状況</h2>
+  <p>回答数：<strong id="total">0</strong></p>
+  <p>正解数：<strong id="correct">0</strong></p>
+  <p>正答率：<strong id="rate">0%</strong></p>
+  <button onclick="resetStats()">学習記録をリセット</button>
+</section>
+
+<section>
+  <h2>広告掲載スペース</h2>
+  <p class="small">広告を掲載する場合は、広告配信サービスの審査・設定が必要です。</p>
+</section>
+
+</main>
+
+<footer>
+  薬剤師国家試験 合格ナビ
+</footer>
+
+<script>
+const subjects = [
+ "物理","化学","生物","衛生","薬理",
+ "薬剤","病態・薬物治療","法規・制度・倫理","実務"
+];
+
+// 問題データ
+
 const bank = [
 /* ===== 物理：12問 ===== */
 {id:1,subject:"物理",q:"放射能のSI単位はどれか。",a:["Gy","Sv","Bq","J"],c:2,e:"放射能の単位はベクレル（Bq）である。"},
@@ -118,3 +321,147 @@ const bank = [
 {id:99,subject:"実務",q:"冷所保存が必要な医薬品の管理で適切なのはどれか。",a:["定められた温度範囲を維持し温度を確認する","直射日光の当たる場所に置く","温度記録を一切行わない","冷凍すれば必ずよい"],c:0,e:"医薬品ごとの貯法に従い、適切な温度管理と記録を行う。"},
 {id:100,subject:"実務",q:"患者が複数の医療機関から薬を処方されている場合、薬剤師が確認すべきことはどれか。",a:["重複投薬や相互作用","患者の趣味のみ","薬局の営業時間","薬の広告内容"],c:0,e:"服薬状況を把握し、重複投薬や相互作用などの問題を確認する。"}
 ];
+
+
+let session=[];
+let pos=0;
+let stats=JSON.parse(localStorage.getItem("goukakuStats")||'{"total":0,"correct":0,"wrong":[]}');
+
+const $=id=>document.getElementById(id);
+
+subjects.forEach(s=>{
+  let option=document.createElement("option");
+  option.value=s;
+  option.textContent=s;
+  $("subject").appendChild(option);
+
+  let card=document.createElement("button");
+  card.type="button";
+  card.className="card subject-card";
+  card.innerHTML=`<h3>${s}</h3><p>この科目の問題を解く →</p>`;
+  card.addEventListener("click",()=>{
+    $("subject").value=s;
+    $("mode").value="normal";
+    start();
+    $("practice").scrollIntoView({behavior:"smooth"});
+  });
+  $("subjectCards").appendChild(card);
+});
+
+function saveStats(){
+  localStorage.setItem("goukakuStats",JSON.stringify(stats));
+  updateStats();
+}
+
+function updateStats(){
+  $("total").textContent=stats.total;
+  $("correct").textContent=stats.correct;
+  $("rate").textContent=stats.total
+    ?Math.round(stats.correct/stats.total*100)+"%"
+    :"0%";
+}
+
+function start(){
+  const s=$("subject").value;
+  const mode=$("mode").value;
+
+  session=bank.filter(q=>
+    (s==="all"||q.subject===s) &&
+    (mode!=="wrong"||stats.wrong.includes(q.id))
+  );
+
+  // 毎回問題の順番をシャッフル
+  for(let i=session.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [session[i],session[j]]=[session[j],session[i]];
+  }
+
+  // 前回と同じ問題が最初に来ないようにする
+  const lastId=localStorage.getItem("goukakuLastStartId");
+  if(session.length>1 && String(session[0].id)===lastId){
+    const j=1+Math.floor(Math.random()*(session.length-1));
+    [session[0],session[j]]=[session[j],session[0]];
+  }
+
+  if(!session.length){
+    $("question").textContent="対象の問題がありません。";
+    $("answers").innerHTML="";
+    $("next").disabled=true;
+    return;
+  }
+
+  localStorage.setItem("goukakuLastStartId",session[0].id);
+  pos=0;
+  show();
+}
+
+function show(){
+  const q=session[pos];
+  $("position").textContent=(pos+1)+" / "+session.length+"問";
+  $("bar").style.width=((pos+1)/session.length*100)+"%";
+  $("question").textContent=q.q;
+  $("answers").innerHTML="";
+  $("feedback").classList.add("hidden");
+  $("next").disabled=true;
+
+  q.a.forEach((answer,i)=>{
+    const b=document.createElement("button");
+    b.className="answer";
+    b.textContent=(i+1)+". "+answer;
+    b.onclick=()=>check(i,b);
+    $("answers").appendChild(b);
+  });
+}
+
+function check(selected,button){
+  const q=session[pos];
+  const buttons=$("answers").querySelectorAll("button");
+
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.c)b.classList.add("correct");
+  });
+
+  $("feedback").classList.remove("hidden");
+
+  stats.total++;
+
+  if(selected===q.c){
+    stats.correct++;
+    $("result").textContent="正解です！";
+  }else{
+    $("result").textContent="不正解です。";
+    button.classList.add("incorrect");
+    if(!stats.wrong.includes(q.id))stats.wrong.push(q.id);
+  }
+
+  $("explanation").textContent=q.e;
+  $("next").disabled=false;
+  saveStats();
+}
+
+function nextQuestion(){
+  pos++;
+  if(pos>=session.length){
+    $("question").textContent="演習終了！お疲れさまでした。";
+    $("answers").innerHTML="";
+    $("feedback").classList.add("hidden");
+    $("next").disabled=true;
+    $("position").textContent="終了";
+    $("bar").style.width="100%";
+    return;
+  }
+  show();
+}
+
+function resetStats(){
+  if(!confirm("学習記録をリセットしますか？"))return;
+  stats={total:0,correct:0,wrong:[]};
+  saveStats();
+}
+
+updateStats();
+</script>
+
+</body>
+</html>
