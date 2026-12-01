@@ -138,14 +138,12 @@ footer {
 
 <section id="practice">
   <h2>問題演習</h2>
-
   <p>
     <label for="subject">科目：</label>
     <select id="subject">
       <option value="all">全科目</option>
     </select>
   </p>
-
   <p>
     <label for="mode">出題方法：</label>
     <select id="mode">
@@ -154,22 +152,18 @@ footer {
       <option value="wrong">間違えた問題</option>
     </select>
   </p>
-
   <button onclick="start()">演習を開始する</button>
 </section>
 
 <section id="quiz">
   <p id="position">0問</p>
   <div class="progress"><div id="bar"></div></div>
-
   <h2 id="question">演習を開始してください。</h2>
   <div id="answers"></div>
-
   <div id="feedback" class="hidden">
     <h3 id="result"></h3>
     <p id="explanation"></p>
   </div>
-
   <button id="next" onclick="nextQuestion()" disabled>
     次の問題へ
   </button>
@@ -199,8 +193,6 @@ const subjects = [
  "物理","化学","生物","衛生","薬理",
  "薬剤","病態・薬物治療","法規・制度・倫理","実務"
 ];
-
-// 問題データ
 
 const bank = [
 /* ===== 物理：12問 ===== */
@@ -322,7 +314,6 @@ const bank = [
 {id:100,subject:"実務",q:"患者が複数の医療機関から薬を処方されている場合、薬剤師が確認すべきことはどれか。",a:["重複投薬や相互作用","患者の趣味のみ","薬局の営業時間","薬の広告内容"],c:0,e:"服薬状況を把握し、重複投薬や相互作用などの問題を確認する。"}
 ];
 
-
 let session=[];
 let pos=0;
 let stats=JSON.parse(localStorage.getItem("goukakuStats")||'{"total":0,"correct":0,"wrong":[]}');
@@ -370,7 +361,7 @@ function start(){
     (mode!=="wrong"||stats.wrong.includes(q.id))
   );
 
-  // 毎回問題の順番をシャッフル
+  // 問題の順番をシャッフル
   for(let i=session.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [session[i],session[j]]=[session[j],session[i]];
@@ -387,12 +378,18 @@ function start(){
     $("question").textContent="対象の問題がありません。";
     $("answers").innerHTML="";
     $("next").disabled=true;
+    $("position").textContent="0問";
+    $("bar").style.width="0%";
+    $("feedback").classList.add("hidden");
     return;
   }
 
   localStorage.setItem("goukakuLastStartId",session[0].id);
   pos=0;
-  
+  show();
+}
+
+/* 選択肢をシャッフルして表示する */
 function show(){
   const q=session[pos];
 
@@ -403,20 +400,21 @@ function show(){
   $("feedback").classList.add("hidden");
   $("next").disabled=true;
 
-  // 選択肢と正解情報をセットにしてシャッフル
+  // 選択肢と正解情報をセットにする
   const choices=q.a.map((answer,index)=>({
     text:answer,
     correct:index===q.c
   }));
 
+  // Fisher-Yates法で選択肢をシャッフル
   for(let i=choices.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [choices[i],choices[j]]=[choices[j],choices[i]];
   }
 
-  // 正解位置を更新
+  // シャッフル後の正解位置を保存
   q.displayChoices=choices;
-  q.displayCorrect=choices.findIndex(x=>x.correct);
+  q.displayCorrect=choices.findIndex(choice=>choice.correct);
 
   choices.forEach((choice,i)=>{
     const b=document.createElement("button");
@@ -427,18 +425,21 @@ function show(){
   });
 }
 
+/* シャッフル後の正解位置を使って採点する */
 function check(selected,button){
   const q=session[pos];
   const buttons=$("answers").querySelectorAll("button");
 
   buttons.forEach((b,i)=>{
     b.disabled=true;
+
     if(i===q.displayCorrect){
       b.classList.add("correct");
     }
   });
 
   $("feedback").classList.remove("hidden");
+
   stats.total++;
 
   if(selected===q.displayCorrect){
@@ -447,6 +448,7 @@ function check(selected,button){
   }else{
     $("result").textContent="不正解です。";
     button.classList.add("incorrect");
+
     if(!stats.wrong.includes(q.id)){
       stats.wrong.push(q.id);
     }
@@ -454,6 +456,29 @@ function check(selected,button){
 
   $("explanation").textContent=q.e;
   $("next").disabled=false;
+  saveStats();
+}
+
+function nextQuestion(){
+  pos++;
+
+  if(pos>=session.length){
+    $("question").textContent="演習終了！お疲れさまでした。";
+    $("answers").innerHTML="";
+    $("feedback").classList.add("hidden");
+    $("next").disabled=true;
+    $("position").textContent="終了";
+    $("bar").style.width="100%";
+    return;
+  }
+
+  show();
+}
+
+function resetStats(){
+  if(!confirm("学習記録をリセットしますか？"))return;
+
+  stats={total:0,correct:0,wrong:[]};
   saveStats();
 }
 
