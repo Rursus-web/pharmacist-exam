@@ -3,227 +3,422 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>薬剤師国家試験合格ナビ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>薬剤師国家試験 合格ナビ</title>
 <style>
 :root{
-  --bg:#f4f6fa;--panel:#fff;--text:#202938;--muted:#718096;
-  --primary:#2563eb;--border:#e2e8f0;--good:#16a34a;--bad:#dc2626;
+ --bg:#f5f7fb;--surface:#fff;--text:#253247;
+ --muted:#8491a5;--line:#e7ebf2;
+ --blue:#3978e8;--blue-light:#edf4ff;
+ --green:#19a675;--red:#e35b64;
+ --shadow:0 3px 15px rgba(30,50,80,.045);
 }
 body.dark{
-  --bg:#111827;--panel:#1f2937;--text:#f3f4f6;--muted:#aab4c3;
-  --primary:#60a5fa;--border:#374151;--good:#4ade80;--bad:#f87171;
+ --bg:#121a29;--surface:#1c2739;--text:#edf2fa;
+ --muted:#9eacc0;--line:#344158;--blue:#73a5ff;
+ --blue-light:#253a5b;--shadow:none;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",
+ "Yu Gothic",Meiryo,sans-serif;font-size:14px;
 }
-header{
-  background:var(--panel);border-bottom:1px solid var(--border);
-  padding:15px 5%;display:flex;align-items:center;
-  justify-content:space-between;gap:12px;flex-wrap:wrap;
-  position:sticky;top:0;z-index:10;
+button,input{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+
+/* サイドメニュー */
+.sidebar{
+ width:235px;background:var(--surface);
+ border-right:1px solid var(--line);
+ position:fixed;inset:0 auto 0 0;
+ padding:22px 14px;z-index:20;
+ display:flex;flex-direction:column;
 }
-.logo{font-size:20px;font-weight:800;color:var(--primary)}
-.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-button{
-  border:0;border-radius:9px;padding:10px 15px;
-  background:var(--primary);color:white;font-weight:700;
-  cursor:pointer;
+.brand{
+ font-size:19px;font-weight:800;color:var(--blue);
+ padding:5px 10px 25px;
 }
-button.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.container{max-width:1100px;margin:25px auto;padding:0 16px}
-.panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:22px;margin-bottom:18px;
+.brand small{
+ display:block;font-size:10px;color:var(--muted);
+ letter-spacing:2px;margin-top:5px;
 }
-h1{font-size:27px;margin:0 0 8px}
-h2{font-size:20px;margin:0 0 16px}
-h3{font-size:16px}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
-.subject{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:12px;padding:18px;text-align:left;color:var(--text);
+.menu-title{
+ font-size:10px;color:var(--muted);
+ font-weight:700;padding:15px 12px 7px;
 }
-.subject:hover{border-color:var(--primary)}
-.subject strong{display:block;font-size:16px;margin-bottom:8px}
-.subject span{color:var(--muted);font-size:13px}
-.stat{
-  background:var(--bg);border-radius:12px;padding:17px;
+.menu button{
+ width:100%;border:0;background:transparent;
+ color:var(--muted);text-align:left;
+ padding:12px;border-radius:9px;margin:2px 0;
+ font-weight:600;
 }
-.stat strong{display:block;font-size:27px;color:var(--primary)}
-.stat span{font-size:13px;color:var(--muted)}
-.progress{height:9px;background:var(--border);border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:var(--primary);width:0}
-.option{
-  display:block;width:100%;text-align:left;margin:10px 0;
-  background:var(--bg);color:var(--text);
-  border:1px solid var(--border);padding:14px;border-radius:10px;
+.menu button:hover,.menu button.active{
+ background:var(--blue-light);color:var(--blue);
 }
-.option.selected{border:2px solid var(--primary)}
-.option.correct{border:2px solid var(--good)}
-.option.wrong{border:2px solid var(--bad)}
-.answer-box{padding:15px;border-radius:10px;margin-top:15px;background:var(--bg)}
+.sidebar-bottom{margin-top:auto}
+.guest-box{
+ padding:14px;background:var(--bg);
+ border-radius:12px;margin-top:15px;
+}
+.guest-box strong{display:block;margin-bottom:6px}
+
+/* メイン */
+.main{margin-left:235px;width:calc(100% - 235px)}
+.topbar{
+ height:68px;background:var(--surface);
+ border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;position:sticky;top:0;z-index:10;
+}
+.breadcrumb{font-weight:700}
+.top-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{
+ background:var(--bg);border:1px solid var(--line);
+ color:var(--text);border-radius:9px;padding:9px 12px;
+}
+.primary{
+ background:var(--blue);color:white;border:0;
+ border-radius:8px;padding:10px 17px;font-weight:700;
+}
+.primary:hover{filter:brightness(.95)}
+.content{max-width:1350px;margin:auto;padding:27px 30px}
+.page{display:none}
+.page.active{display:block}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:22px;
+}
+.heading h1{font-size:23px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:12px}
+
+/* カード */
+.card{
+ background:var(--surface);border:1px solid var(--line);
+ border-radius:13px;padding:20px;box-shadow:var(--shadow);
+}
+.stats-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;margin-bottom:20px;
+}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-number{font-size:27px;font-weight:800;margin:10px 0 4px}
+.stat-note{font-size:11px;color:var(--muted)}
+.blue{color:var(--blue)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.dashboard-grid{
+ display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,1fr);
+ gap:18px;
+}
+.section-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:16px;
+}
+.section-title h2{font-size:16px;margin:0}
+.link{color:var(--blue);border:0;background:none;font-size:12px}
+.subject-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.subject-card{
+ border:1px solid var(--line);background:var(--surface);
+ color:var(--text);border-radius:10px;padding:15px;
+ text-align:left;transition:.15s;
+}
+.subject-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.subject-card strong{display:block;margin-bottom:8px}
+.subject-card small{color:var(--muted)}
+.subject-icon{
+ display:inline-flex;width:31px;height:31px;
+ align-items:center;justify-content:center;
+ background:var(--blue-light);color:var(--blue);
+ border-radius:8px;margin-bottom:10px;font-weight:800;
+}
+.progress{
+ height:7px;background:var(--line);
+ border-radius:10px;overflow:hidden;margin:12px 0 7px;
+}
+.progress div{height:100%;background:var(--blue);border-radius:10px}
+.activity-row{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid var(--line);
+}
+.activity-row:last-child{border:0}
+
+/* 問題画面 */
+.study-top{
+ display:flex;justify-content:space-between;
+ flex-wrap:wrap;gap:10px;margin-bottom:15px;
+}
+.tag{
+ display:inline-block;background:var(--blue-light);
+ color:var(--blue);padding:6px 10px;
+ border-radius:6px;font-size:11px;font-weight:700;
+}
+.question-card{max-width:900px;margin:auto}
+.question-meta{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:20px;
+}
+.question-number{font-weight:700;color:var(--muted)}
+.question-text{
+ font-size:19px;font-weight:700;line-height:1.9;
+ margin:20px 0 25px;
+}
+.choice{
+ width:100%;display:flex;align-items:center;
+ gap:13px;padding:15px;margin:10px 0;
+ background:var(--surface);border:1px solid var(--line);
+ color:var(--text);border-radius:10px;text-align:left;
+}
+.choice:hover:not(:disabled){border-color:var(--blue);background:var(--blue-light)}
+.choice.selected{border:2px solid var(--blue);background:var(--blue-light)}
+.choice.correct{border:2px solid var(--green);background:rgba(25,166,117,.08)}
+.choice.incorrect{border:2px solid var(--red);background:rgba(227,91,100,.08)}
+.choice-letter{
+ width:29px;height:29px;flex-shrink:0;
+ border-radius:50%;background:var(--bg);
+ display:grid;place-items:center;font-weight:700;
+}
+.explanation{
+ margin-top:20px;padding:18px;
+ background:var(--bg);border-radius:10px;line-height:1.9;
+}
+.explanation h3{margin:0 0 8px}
+.study-actions{
+ display:flex;justify-content:space-between;
+ gap:10px;margin-top:22px;flex-wrap:wrap;
+}
+.secondary{
+ background:var(--surface);border:1px solid var(--line);
+ color:var(--text);padding:10px 15px;border-radius:8px;
+}
 .hidden{display:none!important}
-input{
-  display:block;width:100%;padding:12px;margin:8px 0 14px;
-  border:1px solid var(--border);border-radius:8px;
-  background:var(--bg);color:var(--text);
+.empty{
+ text-align:center;padding:35px;color:var(--muted);
 }
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-nav button{flex:1;min-width:100px}
-footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-#updated{font-size:12px;color:var(--muted)}
-@media(max-width:600px){
-  header{padding:12px}
-  .logo{font-size:17px}
-  .container{margin:16px auto}
-  .panel{padding:16px}
-  h1{font-size:23px}
+.list-item{
+ padding:14px 0;border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:12px;
+}
+.list-item button{flex-shrink:0}
+
+/* レスポンシブ */
+@media(max-width:1000px){
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:15px 7px}
+ .brand{font-size:0;padding:8px;text-align:center}
+ .brand:before{content:"合";font-size:23px}
+ .brand small,.menu-title,.menu button span,
+ .guest-box{display:none}
+ .menu button{text-align:center;font-size:17px;padding:13px 3px}
+ .main{margin-left:65px;width:calc(100% - 65px)}
+ .topbar{height:58px;padding:0 12px}
+ .content{padding:17px 12px}
+ .heading h1{font-size:19px}
+ .subject-grid{grid-template-columns:repeat(2,1fr)}
+ .question-text{font-size:16px}
+ .card{padding:15px}
+ .stats-grid{gap:9px}
+ .stat-number{font-size:23px}
 }
 </style>
 </head>
 <body>
+<div class="layout">
 
-<header>
-  <div class="logo">薬剤師国家試験 合格ナビ</div>
-  <div class="header-right">
-    <span id="accountLabel" class="muted">ゲスト利用中</span>
-    <button class="secondary" onclick="toggleDark()">🌙</button>
-    <button class="secondary" onclick="showAuth()">ログイン・登録</button>
-    <span id="updated">最終更新：2026年12月1日 18:38</span>
+<!-- 左側メニュー -->
+<aside class="sidebar">
+ <div class="brand">
+  合格ナビ
+  <small>PHARMACIST EXAM</small>
+ </div>
+
+ <div class="menu">
+  <div class="menu-title">メインメニュー</div>
+  <button class="active" onclick="go('dashboard',this)">⌂ <span>ホーム</span></button>
+  <button onclick="go('subjects',this)">▦ <span>科目別学習</span></button>
+  <button onclick="startRandom()">⇄ <span>ランダム演習</span></button>
+
+  <div class="menu-title">復習・分析</div>
+  <button onclick="showWrong()">↻ <span>間違えた問題</span></button>
+  <button onclick="showFavorites()">☆ <span>お気に入り</span></button>
+  <button onclick="go('results',this)">▤ <span>学習成績</span></button>
+
+  <div class="menu-title">設定</div>
+  <button onclick="toggleDark()">◐ <span>ダークモード</span></button>
+  <button onclick="alert('会員機能は今後接続します')">♙ <span>ログイン・会員登録</span></button>
+ </div>
+
+ <div class="sidebar-bottom">
+  <div class="guest-box">
+   <strong>ゲスト利用中</strong>
+   <small class="sub">学習データはこの端末に保存されます。</small>
   </div>
-</header>
+ </div>
+</aside>
 
-<main class="container">
+<!-- メイン画面 -->
+<div class="main">
+ <header class="topbar">
+  <div class="breadcrumb" id="breadcrumb">ホーム / ダッシュボード</div>
+  <div class="top-actions">
+   <span class="sub" id="updated"></span>
+   <button class="icon-btn" onclick="toggleDark()">◐</button>
+  </div>
+ </header>
 
-  <section id="home">
-    <div class="panel">
-      <h1>薬剤師国家試験合格ナビ</h1>
-      <p class="muted">毎日の学習を積み重ねて、合格を目指しましょう。</p>
-      <div class="grid">
-        <div class="stat">
-          <strong id="totalCount">0</strong>
-          <span>解答した問題数</span>
-        </div>
-        <div class="stat">
-          <strong id="accuracy">0%</strong>
-          <span>正答率</span>
-        </div>
-        <div class="stat">
-          <strong id="wrongCount">0</strong>
-          <span>復習が必要な問題</span>
-        </div>
-      </div>
+ <main class="content">
+
+ <!-- ダッシュボード -->
+ <section id="dashboard" class="page active">
+  <div class="heading">
+   <div>
+    <h1>学習ダッシュボード</h1>
+    <div class="sub">薬剤師国家試験合格に向けて、今日も学習を進めましょう。</div>
+   </div>
+   <button class="primary" onclick="startRandom()">学習を始める →</button>
+  </div>
+
+  <div class="stats-grid">
+   <div class="card">
+    <div class="stat-label">解答した問題</div>
+    <div class="stat-number blue" id="total">0</div>
+    <div class="stat-note">累計解答数</div>
+   </div>
+   <div class="card">
+    <div class="stat-label">正答率</div>
+    <div class="stat-number green" id="accuracy">0%</div>
+    <div class="stat-note">全問題の正答率</div>
+   </div>
+   <div class="card">
+    <div class="stat-label">復習問題</div>
+    <div class="stat-number red" id="wrongTotal">0</div>
+    <div class="stat-note">間違えた問題</div>
+   </div>
+   <div class="card">
+    <div class="stat-label">お気に入り</div>
+    <div class="stat-number" id="favoriteTotal">0</div>
+    <div class="stat-note">保存した問題</div>
+   </div>
+  </div>
+
+  <div class="dashboard-grid">
+   <div>
+    <div class="card" style="margin-bottom:18px">
+     <div class="section-title">
+      <h2>科目別学習</h2>
+      <button class="link" onclick="go('subjects')">すべて見る →</button>
+     </div>
+     <div class="subject-grid" id="dashboardSubjects"></div>
     </div>
 
-    <div class="panel">
-      <h2>学習メニュー</h2>
-      <nav>
-        <button onclick="showPage('home')">ホーム</button>
-        <button onclick="showPage('subjects')">科目別学習</button>
-        <button onclick="showWrong()">間違えた問題</button>
-        <button onclick="showStats()">学習成績</button>
-      </nav>
-      <h3>学習進捗</h3>
-      <div class="progress"><div id="overallProgress"></div></div>
-      <p class="muted" id="progressText">学習を始めましょう。</p>
+    <div class="card">
+     <div class="section-title">
+      <h2>最近の学習履歴</h2>
+     </div>
+     <div id="recent"></div>
+    </div>
+   </div>
+
+   <div>
+    <div class="card" style="margin-bottom:18px">
+     <div class="section-title"><h2>学習進捗</h2></div>
+     <div class="stat-number blue" id="progressPercent">0%</div>
+     <div class="sub">登録問題に対する解答進捗</div>
+     <div class="progress"><div id="progressBar"></div></div>
+     <div class="sub" id="progressText">0問解答済み</div>
     </div>
 
-    <div class="panel">
-      <h2>今日のおすすめ</h2>
-      <p>苦手な科目を中心に、毎日少しずつ学習しましょう。</p>
-      <button onclick="startRandom()">ランダム問題に挑戦</button>
+    <div class="card">
+     <div class="section-title"><h2>おすすめ学習</h2></div>
+     <p style="line-height:1.8">間違えた問題を復習して、苦手分野を克服しましょう。</p>
+     <button class="primary" style="width:100%" onclick="showWrong()">復習を始める</button>
     </div>
-  </section>
+   </div>
+  </div>
+ </section>
 
-  <section id="subjects" class="hidden">
-    <div class="panel">
-      <h2>科目を選択</h2>
-      <div class="grid" id="subjectList"></div>
+ <!-- 科目一覧 -->
+ <section id="subjects" class="page">
+  <div class="heading">
+   <div><h1>科目別学習</h1><div class="sub">学習したい科目を選択してください。</div></div>
+  </div>
+  <div class="card">
+   <div class="subject-grid" id="allSubjects"></div>
+  </div>
+ </section>
+
+ <!-- 問題演習 -->
+ <section id="study" class="page">
+  <div class="study-top">
+   <div><span class="tag" id="studySubject">薬理</span></div>
+   <div class="question-number" id="questionNumber">問題 1</div>
+  </div>
+
+  <div class="card question-card">
+   <div class="question-meta">
+    <span class="sub">薬剤師国家試験対策・オリジナル問題</span>
+    <button class="link" onclick="favorite()">☆ お気に入り登録</button>
+   </div>
+
+   <div class="question-text" id="questionText"></div>
+   <div id="choices"></div>
+   <div id="explanation" class="explanation hidden"></div>
+
+   <div class="study-actions">
+    <button class="secondary" onclick="go('subjects')">科目一覧へ戻る</button>
+    <div style="display:flex;gap:9px">
+     <button class="primary" id="answerBtn" onclick="answer()">解答する</button>
+     <button class="primary hidden" id="nextBtn" onclick="next()">次の問題 →</button>
     </div>
-  </section>
+   </div>
+  </div>
+ </section>
 
-  <section id="study" class="hidden">
-    <div class="panel">
-      <p class="muted" id="questionInfo"></p>
-      <h2 id="questionText"></h2>
-      <div id="options"></div>
-      <div id="explanation" class="answer-box hidden"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
-        <button id="answerButton" onclick="checkAnswer()">回答する</button>
-        <button id="nextButton" class="secondary hidden" onclick="nextQuestion()">次の問題</button>
-        <button class="secondary" onclick="toggleFavorite()">☆ お気に入り</button>
-      </div>
-    </div>
-  </section>
+ <!-- 間違えた問題 -->
+ <section id="wrong" class="page">
+  <div class="heading"><div><h1>間違えた問題</h1><div class="sub">復習して知識を定着させましょう。</div></div></div>
+  <div class="card"><div id="wrongList"></div></div>
+ </section>
 
-  <section id="wrong" class="hidden">
-    <div class="panel">
-      <h2>間違えた問題</h2>
-      <div id="wrongList"></div>
-      <button class="secondary" onclick="showPage('home')">ホームへ戻る</button>
-    </div>
-  </section>
+ <!-- お気に入り -->
+ <section id="favorites" class="page">
+  <div class="heading"><div><h1>お気に入り</h1><div class="sub">あとでもう一度確認したい問題。</div></div></div>
+  <div class="card"><div id="favoriteList"></div></div>
+ </section>
 
-  <section id="stats" class="hidden">
-    <div class="panel">
-      <h2>学習成績</h2>
-      <div id="statsContent"></div>
-    </div>
-  </section>
+ <!-- 成績 -->
+ <section id="results" class="page">
+  <div class="heading"><div><h1>学習成績</h1><div class="sub">これまでの学習状況を確認できます。</div></div></div>
+  <div class="stats-grid">
+   <div class="card"><div class="stat-label">解答数</div><div class="stat-number blue" id="resultTotal">0</div></div>
+   <div class="card"><div class="stat-label">正解数</div><div class="stat-number green" id="resultCorrect">0</div></div>
+   <div class="card"><div class="stat-label">不正解数</div><div class="stat-number red" id="resultWrong">0</div></div>
+   <div class="card"><div class="stat-label">正答率</div><div class="stat-number" id="resultAccuracy">0%</div></div>
+  </div>
+  <div class="card">
+   <h2>科目別正答率</h2>
+   <div id="subjectResults"></div>
+  </div>
+ </section>
 
-  <section id="auth" class="hidden">
-    <div class="panel">
-      <h2>会員登録・ログイン</h2>
-      <p class="muted">会員登録すると学習データをクラウドに保存できます。</p>
-      <label>メールアドレス</label>
-      <input id="email" type="email" placeholder="メールアドレス">
-      <label>パスワード</label>
-      <input id="password" type="password" placeholder="パスワード（6文字以上）">
-      <button onclick="signUp()">新規会員登録</button>
-      <button class="secondary" onclick="signIn()">ログイン</button>
-      <button class="secondary" onclick="signOut()">ログアウト</button>
-      <p id="authMessage" class="muted"></p>
-      <button class="secondary" onclick="showPage('home')">戻る</button>
-    </div>
-  </section>
+ </main>
+</div>
+</div>
 
-</main>
+<script>
+const subjects=[
+ "物理","化学","生物","衛生","薬理",
+ "薬剤","病態・薬物治療","法規・制度・倫理","実務"
+];
 
-<footer>
-  薬剤師国家試験 合格ナビ<br>
-  学習用オリジナル問題を掲載しています。
-</footer>
-
-<script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-/* ===================================
-   Supabase設定
-   会員機能を利用する際に設定します
-=================================== */
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
-
-const cloudEnabled =
-  SUPABASE_URL !== "YOUR_SUPABASE_URL" &&
-  SUPABASE_KEY !== "YOUR_SUPABASE_ANON_KEY";
-
-const supabase = cloudEnabled
-  ? createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
-
-/* ===================================
-   問題データ
-   ここに問題を追加していきます
-=================================== */
-const bank = [
- {id:1,subject:"物理",q:"一次反応の半減期について正しいのはどれか。",a:["初濃度に比例する","初濃度に依存しない","初濃度の2乗に比例する","必ず時間とともに増加する"],c:1,e:"一次反応の半減期は0.693/kで表され、初濃度に依存しない。"},
+const bank=[
+ {id:1,subject:"物理",q:"一次反応の半減期について正しいのはどれか。",a:["初濃度に比例する","初濃度に依存しない","初濃度の2乗に比例する","時間とともに増加する"],c:1,e:"一次反応の半減期は0.693/kで表され、初濃度に依存しない。"},
  {id:2,subject:"化学",q:"ベンゼンの構造として正しいのはどれか。",a:["平面六角形構造","正四面体構造","直鎖構造","イオン結晶構造"],c:0,e:"ベンゼンは6個の炭素原子が平面六角形を形成する芳香族化合物である。"},
  {id:3,subject:"生物",q:"ATP産生に重要な細胞小器官はどれか。",a:["リソソーム","ゴルジ体","ミトコンドリア","中心体"],c:2,e:"ミトコンドリアは酸化的リン酸化によりATPを産生する。"},
  {id:4,subject:"衛生",q:"ビタミンC欠乏で起こる疾患はどれか。",a:["脚気","くる病","夜盲症","壊血病"],c:3,e:"ビタミンC欠乏ではコラーゲン合成が障害され、壊血病を生じる。"},
@@ -234,362 +429,209 @@ const bank = [
  {id:9,subject:"実務",q:"服薬指導で重要なことはどれか。",a:["患者の理解度を確認する","説明を省略する","副作用を説明しない","質問を受け付けない"],c:0,e:"患者が薬の使い方や注意事項を理解できるように説明し、理解度を確認する。"}
 ];
 
-const subjects = [
- "物理","化学","生物","衛生","薬理",
- "薬剤","病態・薬物治療","法規・制度・倫理","実務"
-];
+const KEY="goukaku_navi_visual_v1";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+let wrong=saved.wrong||[];
+let favorites=saved.favorites||[];
+let history=saved.history||[];
+let current=null,selected=null,answered=false;
+let queue=[],index=0,source="normal";
 
-const STORAGE_KEY = "goukaku_navi_v1";
-
-let data = loadLocal();
-let currentUser = null;
-let currentQuestion = null;
-let selected = null;
-let answered = false;
-let queue = [];
-let queueIndex = 0;
-
-function emptyData(){
- return {answered:{},wrong:[],favorites:[],history:[]};
-}
-
-function loadLocal(){
- try{
-  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || emptyData();
- }catch(e){return emptyData();}
-}
-
-function saveLocal(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify({wrong,favorites,history}));
  updateDashboard();
 }
 
-async function saveData(){
- saveLocal();
- if(currentUser && cloudEnabled){
-  const {error} = await supabase
-   .from("study_data")
-   .upsert({
-    user_id:currentUser.id,
-    data:data,
-    updated_at:new Date().toISOString()
-   });
-  if(error) console.error("クラウド保存エラー",error);
- }
-}
-
-async function loadCloudData(){
- if(!currentUser || !cloudEnabled) return;
- const {data:row,error} = await supabase
-  .from("study_data")
-  .select("data")
-  .eq("user_id",currentUser.id)
-  .maybeSingle();
-
- if(error){
-  console.error(error);
-  return;
- }
-
- if(row && row.data){
-  data = row.data;
- }else{
-  // 初回ログイン時にゲストデータを引き継ぐ
-  await saveData();
- }
- saveLocal();
-}
-
-window.toggleDark = function(){
- document.body.classList.toggle("dark");
- localStorage.setItem(
-  "goukaku_dark",
-  document.body.classList.contains("dark") ? "1":"0"
- );
-};
-
-if(localStorage.getItem("goukaku_dark")==="1"){
- document.body.classList.add("dark");
-}
-
-window.showPage = function(page){
- ["home","subjects","study","wrong","stats","auth"].forEach(id=>{
-  document.getElementById(id).classList.toggle("hidden",id!==page);
- });
- if(page==="subjects") renderSubjects();
- if(page==="home") updateDashboard();
-};
-
-window.showAuth = ()=>showPage("auth");
-
-function renderSubjects(){
- const el=document.getElementById("subjectList");
- el.innerHTML="";
- subjects.forEach(subject=>{
-  const count=bank.filter(q=>q.subject===subject).length;
-  const btn=document.createElement("button");
-  btn.className="subject";
-  btn.innerHTML=`<strong>${subject}</strong><span>${count}問収録</span>`;
-  btn.onclick=()=>startSubject(subject);
-  el.appendChild(btn);
- });
+function go(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ const names={dashboard:"ホーム / ダッシュボード",subjects:"学習 / 科目別学習",study:"問題演習",wrong:"復習 / 間違えた問題",favorites:"復習 / お気に入り",results:"分析 / 学習成績"};
+ document.getElementById("breadcrumb").textContent=names[id]||"学習";
+ if(id==="wrong")renderWrong();
+ if(id==="favorites")renderFavorites();
+ if(id==="results")renderResults();
 }
 
 function shuffle(arr){
  return [...arr].sort(()=>Math.random()-.5);
 }
 
-function startSubject(subject){
- queue=shuffle(bank.filter(q=>q.subject===subject));
- queueIndex=0;
- if(!queue.length){
-  alert("この科目の問題はまだ登録されていません。");
-  return;
- }
- showQuestion();
+function openQueue(items,mode="normal"){
+ queue=shuffle(items);index=0;source=mode;
+ if(!queue.length){alert("問題がありません。");return;}
+ displayQuestion();
 }
 
-window.startRandom=function(){
- queue=shuffle(bank);
- queueIndex=0;
- showQuestion();
-};
+function startRandom(){openQueue(bank);}
+function startSubject(subject){openQueue(bank.filter(q=>q.subject===subject));}
 
-function showQuestion(){
- if(queueIndex>=queue.length){
-  alert("このセットは終了です！");
-  showPage("home");
-  return;
- }
- currentQuestion=queue[queueIndex];
- selected=null;
- answered=false;
-
- // 選択肢もランダムに並び替え、正解番号を再計算
- const options=currentQuestion.a.map((value,index)=>({value,index}));
- const shuffled=shuffle(options);
- currentQuestion.displayOptions=shuffled;
- currentQuestion.displayCorrect=shuffled.findIndex(x=>x.index===currentQuestion.c);
-
- document.getElementById("questionInfo").textContent=
-  `${currentQuestion.subject}　問題 ${queueIndex+1}/${queue.length}`;
-
- document.getElementById("questionText").textContent=currentQuestion.q;
+function displayQuestion(){
+ current=queue[index];selected=null;answered=false;
+ const options=shuffle(current.a.map((v,i)=>({v,i})));
+ current.display=options;
+ current.correct=options.findIndex(x=>x.i===current.c);
+ document.getElementById("studySubject").textContent=current.subject;
+ document.getElementById("questionNumber").textContent=`問題 ${index+1} / ${queue.length}`;
+ document.getElementById("questionText").textContent=current.q;
  document.getElementById("explanation").classList.add("hidden");
- document.getElementById("answerButton").classList.remove("hidden");
- document.getElementById("nextButton").classList.add("hidden");
-
- const box=document.getElementById("options");
- box.innerHTML="";
-
- shuffled.forEach((option,index)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=`${index+1}. ${option.value}`;
-  btn.onclick=()=>selectOption(index,btn);
-  box.appendChild(btn);
+ document.getElementById("answerBtn").classList.remove("hidden");
+ document.getElementById("nextBtn").classList.add("hidden");
+ const box=document.getElementById("choices");box.innerHTML="";
+ options.forEach((o,i)=>{
+  const b=document.createElement("button");
+  b.className="choice";
+  const letter=document.createElement("span");
+  letter.className="choice-letter";letter.textContent=["A","B","C","D"][i];
+  const label=document.createElement("span");label.textContent=o.v;
+  b.append(letter,label);
+  b.onclick=()=>{
+   if(answered)return;
+   selected=i;
+   document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));
+   b.classList.add("selected");
+  };
+  box.appendChild(b);
  });
- showPage("study");
+ go("study");
 }
 
-function selectOption(index,button){
- if(answered)return;
- selected=index;
- document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
-}
-
-window.checkAnswer=function(){
- if(selected===null){
-  alert("選択肢を選んでください。");
-  return;
- }
+function answer(){
+ if(selected===null){alert("選択肢を選んでください。");return;}
  if(answered)return;
  answered=true;
-
- const q=currentQuestion;
- const correct=selected===q.displayCorrect;
- const buttons=document.querySelectorAll(".option");
-
- buttons.forEach((btn,index)=>{
-  btn.disabled=true;
-  if(index===q.displayCorrect)btn.classList.add("correct");
-  else if(index===selected)btn.classList.add("wrong");
+ const correct=selected===current.correct;
+ document.querySelectorAll(".choice").forEach((b,i)=>{
+  b.disabled=true;
+  if(i===current.correct)b.classList.add("correct");
+  else if(i===selected)b.classList.add("incorrect");
  });
+ if(correct)wrong=wrong.filter(x=>x!==current.id);
+ else if(!wrong.includes(current.id))wrong.push(current.id);
+ history.unshift({id:current.id,correct,date:new Date().toISOString()});
+ persist();
+ const exp=document.getElementById("explanation");
+ exp.classList.remove("hidden");
+ exp.innerHTML=`<h3 style="color:${correct?'var(--green)':'var(--red)'}">${correct?'正解です！':'不正解です'}</h3>
+ <strong>正解：${current.display[current.correct].v}</strong><p>${current.e}</p>`;
+ document.getElementById("answerBtn").classList.add("hidden");
+ document.getElementById("nextBtn").classList.remove("hidden");
+}
 
- data.answered[q.id]={
-  subject:q.subject,
-  correct:correct,
-  date:new Date().toISOString()
- };
+function next(){
+ index++;
+ if(index>=queue.length){alert("この問題セットは終了です。お疲れさまでした！");go("dashboard");return;}
+ displayQuestion();
+}
 
- data.history.unshift({
-  id:q.id,correct:correct,date:new Date().toISOString()
- });
-
- if(!correct && !data.wrong.includes(q.id)){
-  data.wrong.push(q.id);
- }
- if(correct){
-  data.wrong=data.wrong.filter(id=>id!==q.id);
- }
-
- const explanation=document.getElementById("explanation");
- explanation.classList.remove("hidden");
- explanation.innerHTML=
-  `<strong style="color:${correct?'var(--good)':'var(--bad)'}">
-  ${correct?'正解！':'不正解'}
-  </strong><p>正解：${q.displayOptions[q.displayCorrect].value}</p>
-  <p>${q.e}</p>`;
-
- document.getElementById("answerButton").classList.add("hidden");
- document.getElementById("nextButton").classList.remove("hidden");
- saveData();
-};
-
-window.nextQuestion=function(){
- queueIndex++;
- showQuestion();
-};
-
-window.toggleFavorite=function(){
- if(!currentQuestion)return;
- const id=currentQuestion.id;
- if(data.favorites.includes(id)){
-  data.favorites=data.favorites.filter(x=>x!==id);
+function favorite(){
+ if(!current)return;
+ if(favorites.includes(current.id)){
+  favorites=favorites.filter(x=>x!==current.id);
   alert("お気に入りを解除しました");
  }else{
-  data.favorites.push(id);
-  alert("お気に入りに登録しました");
+  favorites.push(current.id);alert("お気に入りに登録しました");
  }
- saveData();
-};
+ persist();
+}
 
-window.showWrong=function(){
+function renderWrong(){
  const el=document.getElementById("wrongList");
+ renderQuestionList(el,wrong,"wrong");
+}
+function renderFavorites(){
+ const el=document.getElementById("favoriteList");
+ renderQuestionList(el,favorites,"favorites");
+}
+function renderQuestionList(el,ids,mode){
  el.innerHTML="";
- const questions=bank.filter(q=>data.wrong.includes(q.id));
- if(!questions.length){
-  el.textContent="現在、復習が必要な問題はありません。";
- }else{
-  questions.forEach(q=>{
-   const btn=document.createElement("button");
-   btn.className="subject";
-   btn.style.width="100%";
-   btn.style.marginBottom="10px";
-   btn.textContent=q.subject+"： "+q.q;
-   btn.onclick=()=>{
-    queue=[q];queueIndex=0;showQuestion();
-   };
-   el.appendChild(btn);
-  });
- }
- showPage("wrong");
-};
-
-window.showStats=function(){
- const el=document.getElementById("statsContent");
- const values=Object.values(data.answered);
- const total=values.length;
- const correct=values.filter(x=>x.correct).length;
- let html=`<p>解答数：${total}問</p>
- <p>正解数：${correct}問</p>
- <p>正答率：${total?Math.round(correct/total*100):0}%</p><hr>`;
- subjects.forEach(subject=>{
-  const qs=values.filter(x=>x.subject===subject);
-  const n=qs.length;
-  const c=qs.filter(x=>x.correct).length;
-  html+=`<p><strong>${subject}</strong>：${n}問 / 正答率 ${n?Math.round(c/n*100):0}%</p>`;
+ const items=bank.filter(q=>ids.includes(q.id));
+ if(!items.length){el.innerHTML='<div class="empty">該当する問題はありません。</div>';return;}
+ items.forEach(q=>{
+  const row=document.createElement("div");row.className="list-item";
+  const label=document.createElement("div");
+  label.innerHTML=`<strong>${q.subject}</strong><p>${q.q}</p>`;
+  const btn=document.createElement("button");btn.className="primary";btn.textContent="解く";
+  btn.onclick=()=>{queue=[q];index=0;source=mode;displayQuestion();};
+  row.append(label,btn);el.append(row);
  });
- el.innerHTML=html;
- showPage("stats");
-};
+}
+
+function renderSubjects(){
+ const make=(id)=>{
+  const el=document.getElementById(id);el.innerHTML="";
+  subjects.forEach((s,i)=>{
+   const count=bank.filter(q=>q.subject===s).length;
+   const b=document.createElement("button");b.className="subject-card";
+   b.innerHTML=`<span class="subject-icon">${i+1}</span><strong>${s}</strong><small>${count} 問収録</small>`;
+   b.onclick=()=>startSubject(s);el.append(b);
+  });
+ };
+ make("dashboardSubjects");make("allSubjects");
+}
+
+function renderResults(){
+ const total=history.length;
+ const correct=history.filter(x=>x.correct).length;
+ document.getElementById("resultTotal").textContent=total;
+ document.getElementById("resultCorrect").textContent=correct;
+ document.getElementById("resultWrong").textContent=total-correct;
+ document.getElementById("resultAccuracy").textContent=(total?Math.round(correct/total*100):0)+"%";
+ const el=document.getElementById("subjectResults");el.innerHTML="";
+ subjects.forEach(s=>{
+  const ids=bank.filter(q=>q.subject===s).map(q=>q.id);
+  const rows=history.filter(h=>ids.includes(h.id));
+  const n=rows.length,c=rows.filter(x=>x.correct).length;
+  const rate=n?Math.round(c/n*100):0;
+  const row=document.createElement("div");
+  row.innerHTML=`<div class="activity-row"><strong>${s}</strong><span>${n}問　${rate}%</span></div><div class="progress"><div style="width:${rate}%"></div></div>`;
+  el.append(row);
+ });
+}
 
 function updateDashboard(){
- const values=Object.values(data.answered);
- const total=values.length;
- const correct=values.filter(x=>x.correct).length;
- document.getElementById("totalCount").textContent=total;
- document.getElementById("accuracy").textContent=
-  `${total?Math.round(correct/total*100):0}%`;
- document.getElementById("wrongCount").textContent=data.wrong.length;
- const progress=Math.min(100,Math.round(total/Math.max(bank.length,1)*100));
- document.getElementById("overallProgress").style.width=progress+"%";
- document.getElementById("progressText").textContent=
-  `登録問題 ${bank.length}問中、${total}問に解答しました。`;
-}
-
-/* ===================================
-   会員登録・ログイン
-=================================== */
-window.signUp=async function(){
- if(!cloudEnabled){
-  setAuthMessage("会員機能を有効にするにはSupabaseの設定が必要です。");
-  return;
- }
- const email=document.getElementById("email").value;
- const password=document.getElementById("password").value;
- if(!email || password.length<6){
-  setAuthMessage("メールアドレスと6文字以上のパスワードを入力してください。");
-  return;
- }
- const {error}=await supabase.auth.signUp({email,password});
- if(error)setAuthMessage(error.message);
- else setAuthMessage("登録手続きを受け付けました。確認メールをご確認ください。");
-};
-
-window.signIn=async function(){
- if(!cloudEnabled){
-  setAuthMessage("会員機能を有効にするにはSupabaseの設定が必要です。");
-  return;
- }
- const email=document.getElementById("email").value;
- const password=document.getElementById("password").value;
- const {data:result,error}=await supabase.auth.signInWithPassword({email,password});
- if(error){
-  setAuthMessage(error.message);
-  return;
- }
- currentUser=result.user;
- await loadCloudData();
- updateAccountLabel();
- setAuthMessage("ログインしました。学習データを同期しました。");
- showPage("home");
-};
-
-window.signOut=async function(){
- if(!cloudEnabled)return;
- await supabase.auth.signOut();
- currentUser=null;
- data=loadLocal();
- updateAccountLabel();
- setAuthMessage("ログアウトしました。");
- showPage("home");
-};
-
-function setAuthMessage(message){
- document.getElementById("authMessage").textContent=message;
-}
-
-function updateAccountLabel(){
- document.getElementById("accountLabel").textContent=
-  currentUser ? "会員ログイン中":"ゲスト利用中";
-}
-
-if(cloudEnabled){
- const {data:sessionData}=await supabase.auth.getSession();
- currentUser=sessionData.session?.user||null;
- if(currentUser)await loadCloudData();
- supabase.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
-  updateAccountLabel();
+ const total=history.length;
+ const correct=history.filter(x=>x.correct).length;
+ const accuracy=total?Math.round(correct/total*100):0;
+ document.getElementById("total").textContent=total;
+ document.getElementById("accuracy").textContent=accuracy+"%";
+ document.getElementById("wrongTotal").textContent=wrong.length;
+ document.getElementById("favoriteTotal").textContent=favorites.length;
+ const progress=bank.length?Math.min(100,Math.round(new Set(history.map(x=>x.id)).size/bank.length*100)):0;
+ document.getElementById("progressPercent").textContent=progress+"%";
+ document.getElementById("progressBar").style.width=progress+"%";
+ document.getElementById("progressText").textContent=`${new Set(history.map(x=>x.id)).size} / ${bank.length} 問`;
+ const recent=document.getElementById("recent");
+ recent.innerHTML="";
+ history.slice(0,5).forEach(h=>{
+  const q=bank.find(x=>x.id===h.id);
+  if(!q)return;
+  const row=document.createElement("div");row.className="activity-row";
+  const label=document.createElement("span");label.textContent=q.subject+"："+q.q;
+  const result=document.createElement("strong");
+  result.textContent=h.correct?"正解":"不正解";
+  result.style.color=h.correct?"var(--green)":"var(--red)";
+  row.append(label,result);recent.append(row);
  });
+ if(!history.length)recent.innerHTML='<div class="empty">まだ学習履歴はありません。</div>';
 }
+
+function showWrong(){go("wrong");}
+function showFavorites(){go("favorites");}
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("goukaku_dark",document.body.classList.contains("dark")?"1":"0");
+}
+if(localStorage.getItem("goukaku_dark")==="1")document.body.classList.add("dark");
 
 renderSubjects();
 updateDashboard();
-updateAccountLabel();
 
+/* HTML作成時点の固定更新日時 */
+document.getElementById("updated").textContent="最終更新：2026/12/01 18:38";
 </script>
 </body>
 </html>
